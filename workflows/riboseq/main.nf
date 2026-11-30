@@ -161,7 +161,7 @@ workflow RIBOSEQ {
     // below would tell the subworkflow to rebuild and discard it.
     salmon_index_available = (params.salmon_index as boolean) || samplesheet_rows.any { meta, _fastq_1, _fastq_2 -> meta.strandedness == 'auto' }
 
-    def make_bowtie2_index = params.remove_ribo_rna && params.ribo_removal_tool == 'bowtie2'
+    def make_bowtie2_index = params.remove_ribo_rna && params.ribo_removal_tool in ['bowtie2', 'bowtie2_two_pass']
 
     FASTQ_QC_TRIM_FILTER_SETSTRANDEDNESS_UMI (
         ch_fastq_by_umi.umi,                        // ch_reads

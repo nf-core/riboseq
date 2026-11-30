@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
+- [#XXX](https://github.com/nf-core/riboseq/pull/XXX) - Add `--ribo_removal_tool bowtie2_two_pass`, which also removes short rRNA fragments from single-end reads ([@FelixKrueger](https://github.com/FelixKrueger))
+
 ### `Changed`
 
 - [#240](https://github.com/nf-core/riboseq/pull/240) - Bump pipeline version to 2.1.0dev ([@pinin4fjords](https://github.com/pinin4fjords))

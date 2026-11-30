@@ -147,6 +147,12 @@ By default, [rRNA databases](https://github.com/biocore/sortmerna/tree/master/da
 nextflow run nf-core/riboseq --ribo_removal_tool bowtie2 ...
 ```
 
+With `--ribo_removal_tool bowtie2_two_pass`, single-end reads are aligned twice: first locally with a 12-nt seed, then the reads left are aligned end-to-end. Local alignment's default score threshold is above the best possible score of reads of 21 nt or less, so the single local pass never removes them; the end-to-end pass does. Paired-end reads get the single `bowtie2` pass.
+
+```bash
+nextflow run nf-core/riboseq --ribo_removal_tool bowtie2_two_pass ...
+```
+
 ### RiboDetector
 
 > [!WARNING]

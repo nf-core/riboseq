@@ -1,0 +1,56 @@
+nextflow_pipeline {
+
+    name "Test pipeline with two-pass bowtie2 rRNA removal"
+    script "../main.nf"
+    tag "pipeline"
+    tag "pipeline_riboseq"
+    tag "ribo_removal_bowtie2_two_pass"
+
+
+    test("-profile test --ribo_removal_tool bowtie2_two_pass --save_non_ribo_reads") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+                ribo_removal_tool = 'bowtie2_two_pass'
+                save_non_ribo_reads = true
+            }
+        }
+
+        then {
+            // stable_name: All files + folders in ${params.outdir}/ with a stable name
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            // stable_path: All files in ${params.outdir}/ with stable content
+            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            // The 6 single-end samples get two passes, the 6 paired-end samples one; only the final FASTQ is published
+            def rrna_files = new File("${params.outdir}/preprocessing/bowtie2_rrna").list() ?: []
+            def pass2_ids = rrna_files.findAll { f -> f.endsWith('.pass2.bowtie2.log') }.collect { f -> f - '.pass2.bowtie2.log' }.sort()
+            def pass1_ids = rrna_files.findAll { f -> f.endsWith('.bowtie2.log') && !f.endsWith('.pass2.bowtie2.log') }.collect { f -> f - '.bowtie2.log' }.sort()
+            def paired_end_ids = (879..884).collect { n -> "SRX11780${n}".toString() }
+            assertAll(
+                { assert workflow.success},
+                { assert pass1_ids.size() == 12 },
+                { assert pass2_ids == (885..890).collect { n -> "SRX11780${n}".toString() } },
+                { assert pass2_ids.every { id -> id in pass1_ids } },
+                { assert paired_end_ids.every { id -> id in pass1_ids && !(id in pass2_ids) } },
+                { assert rrna_files.findAll { f -> f.endsWith('.non_rRNA.fastq.gz') }.collect { f -> f - '.non_rRNA.fastq.gz' }.sort() == pass2_ids },
+                { assert !rrna_files.any { f -> f.contains('rrna_pass1') } },
+                { assert snapshot(
+                    // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_riboseq_software_mqc_versions.yml"),
+                    // All stable path name, with a relative path
+                    stable_name,
+                    // All files with stable contents
+                    stable_path
+                ).match() }
+            )
+        }
+
+        cleanup {
+            if (System.getenv("NFT_PROFILE")?.contains("docker")) {
+                "docker system prune -a -f --volumes".execute()
+            }
+            new File("${launchDir}").deleteDir()
+        }
+    }
+}
