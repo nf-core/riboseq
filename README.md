@@ -34,7 +34,7 @@
 5. Adapter and quality trimming (`--trimmer`: [`Trim Galore!`](https://github.com/FelixKrueger/TrimGalore) (default) or [`fastp`](https://github.com/OpenGene/fastp))
 6. (optional, `--equalise_read_lengths`) Hard-trim RNA-seq reads to match the Ribo-seq read-length distribution before alignment-based TE quantification
 7. Removal of genome contaminants ([`BBSplit`](http://seqanswers.com/forums/showthread.php?t=41288))
-8. Removal of ribosomal RNA (`--ribo_removal_tool`: [`SortMeRNA`](https://github.com/biocore/sortmerna) (default), [`Bowtie2`](https://github.com/BenLangmead/bowtie2) or [`RiboDetector`](https://github.com/hzi-bifo/RiboDetector))
+8. Removal of ribosomal RNA (`--ribo_removal_tool`: [`SortMeRNA`](https://github.com/biocore/sortmerna) (default), [`Bowtie2`](https://github.com/BenLangmead/bowtie2) (`bowtie2_two_pass` to also remove short rRNA fragments from single-end reads) or [`RiboDetector`](https://github.com/hzi-bifo/RiboDetector))
 9. Genome alignment of reads, outputting both genome and transcriptome alignments with [`STAR`](https://github.com/alexdobin/STAR); a second alignment against a hybrid canonical + novel-transcript reference when `--extended_orf_analysis` is set with a novel-transcript source
 10. Sort and index alignments ([`SAMtools`](https://sourceforge.net/projects/samtools/files/samtools/))
 11. UMI-based deduplication (`--umi_dedup_tool`: [`UMI-tools`](https://github.com/CGATOxford/UMI-tools) (default) or [`UMICollapse`](https://github.com/Daniel-Liu-c0deb0t/UMICollapse))
