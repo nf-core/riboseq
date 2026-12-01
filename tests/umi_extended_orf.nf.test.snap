@@ -47,9 +47,6 @@
                     "pandas": "2.3.0",
                     "python": "3.12.11"
                 },
-                "FASTQC": {
-                    "fastqc": "0.12.1"
-                },
                 "FASTQC_FILTERED": {
                     "fastqc": "0.12.1"
                 },
@@ -1630,7 +1627,7 @@
                 "fastqc-2_top_overrepresented_sequences_table.txt:md5,88eea12815d1552f98c6e5243bc1cbfb",
                 "fastqc-status-check-heatmap.txt:md5,4d0e6d14e6420de37d33ccfc4ebb965b",
                 "fastqc_adapter_content_plot.txt:md5,820221b5d2538bb2e9698d838beaaa1c",
-                "fastqc_overrepresented_sequences_plot.txt:md5,0ab7f42910f487bb177c32ec1375a4a7",
+                "fastqc_overrepresented_sequences_plot.txt:md5,187ce1f2b15800c843dada99e371008a",
                 "fastqc_per_base_n_content_plot.txt:md5,3cd056cb5bfbd649287512b029aec3f7",
                 "fastqc_per_base_sequence_quality_plot.txt:md5,b23a1e44c7723c4fbdd8f63807341124",
                 "fastqc_per_sequence_gc_content_plot_Counts.txt:md5,9d868a3e4a6e19a6af31619833f37d5d",
