@@ -51,7 +51,7 @@ workflow PREPARE_GENOME {
     skip_gtf_filter          //   boolean: Skip filtering of GTF for valid scaffolds and/ or transcript IDs
     skip_bbsplit             //   boolean: Skip BBSplit for removal of non-reference genome reads
     skip_sortmerna           //   boolean: Skip sortmerna for removal of non-reference genome reads
-    ribo_removal_tool        //    string: Tool for rRNA removal ('sortmerna', 'bowtie2', or 'ribodetector')
+    ribo_removal_tool        //    string: Tool for rRNA removal ('sortmerna', 'bowtie2', 'bowtie2_two_pass' or 'ribodetector')
     pseudo_aligner           //    string: Pseudo-aligner used for TE quantification ('salmon' or 'kallisto')
     build_te_pseudo_index    //   boolean: Build the pseudo-aligner index for TE quantification
     build_salmon_index_for_strandedness // boolean: Build a Salmon index for automatic strandedness detection
@@ -213,7 +213,7 @@ workflow PREPARE_GENOME {
     ch_rrna_fastas = channel.empty()
 
     // Populate ch_rrna_fastas when sortmerna or bowtie2 is selected (ribodetector uses its own model)
-    if (ribo_removal_tool in ['sortmerna', 'bowtie2']) {
+    if (ribo_removal_tool in ['sortmerna', 'bowtie2', 'bowtie2_two_pass']) {
         ribo_db = file(sortmerna_fasta_list)
         ch_rrna_fastas = channel.from(ribo_db.readLines())
             .map { row -> file(row, checkIfExists: true) }
