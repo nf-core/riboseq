@@ -12,10 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Changed`
 
 - [#240](https://github.com/nf-core/riboseq/pull/240) - Bump pipeline version to 2.1.0dev ([@pinin4fjords](https://github.com/pinin4fjords))
+- [#NNN](https://github.com/nf-core/riboseq/pull/NNN) - Update trimgalore module to 2.7.0 ([nf-core/modules#13942](https://github.com/nf-core/modules/pull/13942)) ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#NNN](https://github.com/nf-core/riboseq/pull/NNN) - Give Trim Galore! 4 GB of memory, as in nf-core/rnaseq ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 
 ### `Dependencies`
+
+| Dependency    | Old version | New version |
+| ------------- | ----------- | ----------- |
+| `Trim Galore` | 2.3.0       | 2.7.0       |
 
 ### `Deprecated`
 
