@@ -90,6 +90,8 @@ module_order:
       info: "This section of the report shows FastQC results after adapter trimming."
       path_filters:
         - "*_trimmed*fastqc.zip"
+      path_filters_exclude:
+        - "*_raw_fastqc.zip"
   - fastqc:
       name: "FastQC (filtered)"
       info: "This section of the report shows FastQC results after contaminant and/or rRNA removal."
