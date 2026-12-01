@@ -82,7 +82,7 @@
                     "star": "2.7.10a"
                 },
                 "MMSEQS_EASYCLUSTER": {
-                    "mmseqs": "18.8cc5c"
+                    "mmseqs": "20.ae60e"
                 },
                 "ORF_COUNT_MATRIX": {
                     "pandas": "2.2.3",
