@@ -493,7 +493,7 @@ workflow RIBOSEQ {
     ch_full_hybrid_gtf = channel.empty()
     if (extended_orf_active || orf_catalogue_active) {
         BUILD_FULL_HYBRID_GTF(
-            ch_gtf.combine(ch_hybrid_gtf).map { gtf, hybrid -> [ [id: 'full_hybrid_reference'], [ gtf, hybrid ] ] },
+            ch_gtf.combine(ch_hybrid_gtf).map { gtf, hybrid -> [ [id: 'full_hybrid_reference'], [ gtf, hybrid ], 'gtf' ] },
             file("${projectDir}/assets/build_full_hybrid_gtf.awk"),
             false
         )
@@ -664,7 +664,7 @@ workflow RIBOSEQ {
     if (params.te_quantification_method == 'plastid_psite' && !params.skip_plastid) {
         // Convert GTF CDS segments to in-frame p-site positions
         GTF_TO_INFRAME_PSITES(
-            ch_canonical_gtf.map { gtf -> [ [id: gtf.baseName, feature: 'gene'], gtf ] },
+            ch_canonical_gtf.map { gtf -> [ [id: gtf.baseName, feature: 'gene'], gtf, 'bed' ] },
             file("${projectDir}/bin/gtf_to_inframe_psites.awk"),
             false
         )
@@ -688,7 +688,7 @@ workflow RIBOSEQ {
         REPLACE_RIBOSEQ_COUNTS_IN_MATRIX(
             ch_psite_counts_merged
                 .combine(QUANTIFY_STAR_SALMON.out.counts_gene_length_scaled.map{ _meta, counts -> counts })
-                .map { meta, psite_counts, salmon_counts -> [meta, [psite_counts, salmon_counts]] },
+                .map { meta, psite_counts, salmon_counts -> [meta, [psite_counts, salmon_counts], 'tsv'] },
             file("${projectDir}/bin/replace_riboseq_counts_in_matrix.awk"),
             false
         )
@@ -707,7 +707,7 @@ workflow RIBOSEQ {
         // streaming the second (the counts TSV) and emitting matched rows.
         ch_filter_counts_in = ch_te_counts
             .combine(ch_canonical_gtf)
-            .map { meta, counts, gtf -> [ meta, [ gtf, counts ] ] }
+            .map { meta, counts, gtf -> [ meta, [ gtf, counts ], 'tsv' ] }
 
         FILTER_COUNTS_CANONICAL(
             ch_filter_counts_in,
