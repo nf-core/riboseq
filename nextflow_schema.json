@@ -263,8 +263,8 @@
                     "default": "sortmerna",
                     "fa_icon": "fas fa-trash-alt",
                     "description": "Specifies which tool to use for ribosomal RNA removal.",
-                    "help_text": "Available options are 'sortmerna', 'bowtie2', and 'ribodetector'. SortMeRNA uses k-mer matching against rRNA databases. Bowtie2 aligns reads against rRNA references and filters aligned reads. RiboDetector uses machine learning to identify rRNA reads without requiring a reference database.",
-                    "enum": ["sortmerna", "bowtie2", "ribodetector"]
+                    "help_text": "Available options are 'sortmerna', 'bowtie2', 'bowtie2_two_pass' and 'ribodetector'. SortMeRNA uses k-mer matching against rRNA databases. Bowtie2 aligns reads against rRNA references and filters aligned reads. 'bowtie2_two_pass' aligns single-end reads locally with a 12-nt seed and then aligns the reads left end-to-end, which also removes short rRNA fragments that local alignment cannot; paired-end reads get the single 'bowtie2' pass. RiboDetector uses machine learning to identify rRNA reads without requiring a reference database.",
+                    "enum": ["sortmerna", "bowtie2", "bowtie2_two_pass", "ribodetector"]
                 },
                 "ribo_database_manifest": {
                     "type": "string",

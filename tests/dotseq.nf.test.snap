@@ -200,7 +200,7 @@
                     "stringtie": "2.2.3"
                 },
                 "TRIMGALORE": {
-                    "trimgalore": "2.3.0"
+                    "trimgalore": "2.7.0"
                 },
                 "TXIMETA_TXIMPORT": {
                     "bioconductor-tximeta": "1.20.1"
@@ -1741,7 +1741,7 @@
                 "SRX11780890.reverse.bigWig:md5,c37d1a7ccb3a3581d7b29b0f9221b81d",
                 "fastqc-1-status-check-heatmap.txt:md5,c4300b1afebf1c6c8a230fe9f41ccf3a",
                 "fastqc-1_adapter_content_plot.txt:md5,e49300945f8007ae50fbf043865e26f0",
-                "fastqc-1_overrepresented_sequences_plot.txt:md5,d19d8eb162594a8b1c619c2413d6aae6",
+                "fastqc-1_overrepresented_sequences_plot.txt:md5,c67a6713260c5819b8cdfc140140ab14",
                 "fastqc-1_per_base_n_content_plot.txt:md5,af08288c3662007084e7f561dce48f73",
                 "fastqc-1_per_base_sequence_quality_plot.txt:md5,156c977da68fa0247344d70c47cba624",
                 "fastqc-1_per_sequence_gc_content_plot_Counts.txt:md5,6052853f32657519df2ba1b2fb38d941",
