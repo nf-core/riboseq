@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#240](https://github.com/nf-core/riboseq/pull/240) - Bump pipeline version to 2.1.0dev ([@pinin4fjords](https://github.com/pinin4fjords))
 - [#253](https://github.com/nf-core/riboseq/pull/253) - Update trimgalore module to 2.7.0 ([nf-core/modules#13942](https://github.com/nf-core/modules/pull/13942)) ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#253](https://github.com/nf-core/riboseq/pull/253) - Give Trim Galore! 4 GB of memory, as in nf-core/rnaseq ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#MMM](https://github.com/nf-core/riboseq/pull/MMM) - Let Trim Galore! write the raw FastQC reports itself on 12 cpus, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 

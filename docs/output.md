@@ -104,6 +104,8 @@ If multiple libraries/runs have been provided for the same sample in the input s
   - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
 
 > **NB:** The FastQC plots in this directory are generated relative to the raw, input reads. They may contain adapter sequence and regions of low quality. To see how your reads look after adapter and quality trimming please refer to the FastQC reports in the `trimgalore/fastqc/` directory.
+>
+> When Trim Galore! trims the reads, it writes these raw reports itself (`--fastqc_raw`); the separate FastQC process writes them with `--skip_trimming` or for samples whose UMIs are extracted before trimming. Reports written by Trim Galore! keep its input name inside (for example `SRX11780879_trimmed_1_raw`).
 
 </details>
 
