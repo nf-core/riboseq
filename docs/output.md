@@ -494,6 +494,7 @@ If RiboCode is not needed for your analysis, you can skip it entirely with `--sk
   - `*.predicted-orfs.dna.fa`: per-sample predicted-ORF nucleotide FASTA matching the BED.
   - `*.predicted-orfs.protein.fa`: per-sample predicted-ORF protein FASTA matching the BED.
   - `*.annotated.bed.gz`, `*.orfs-genomic.annotated.bed.gz`, `*.orfs-exons.annotated.bed.gz`: intermediate genome/ORF annotation BEDs from `prepare-rpbp-genome` (only published when `--save_reference` is set).
+  - `*.orfs-labels.annotated.tab.gz`: Rp-Bp's positional label for every candidate ORF from `label-orfs` (only published when `--save_reference` is set).
   - `*.metagene.csv.gz`: per-sample metagene profile around annotated translation starts.
   - `*.metagene-bayes.csv.gz`: per-sample metagene periodicity Bayes factors.
   - `*.offsets.csv.gz`: per-sample periodic offsets selected from the metagene Bayes factors.
