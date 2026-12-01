@@ -10,10 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Changed`
 
 - [#240](https://github.com/nf-core/riboseq/pull/240) - Bump pipeline version to 2.1.0dev ([@pinin4fjords](https://github.com/pinin4fjords))
+- [#250](https://github.com/nf-core/riboseq/pull/250) - Update the ORF catalogue, Rp-Bp and gffcompare components to their latest nf-core/modules versions, bringing MMseqs2 20.ae60e and publishing Rp-Bp's ORF labels under `--save_reference` ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 
 ### `Dependencies`
+
+| Dependency | Old version | New version |
+| ---------- | ----------- | ----------- |
+| `MMseqs2`  | 18.8cc5c    | 20.ae60e    |
 
 ### `Deprecated`
 
