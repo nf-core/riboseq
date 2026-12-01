@@ -163,6 +163,11 @@ workflow RIBOSEQ {
 
     def make_bowtie2_index = params.remove_ribo_rna && params.ribo_removal_tool in ['bowtie2', 'bowtie2_two_pass']
 
+    def n_paired_end = samplesheet_rows.count { _meta, _fastq_1, fastq_2 -> fastq_2 }
+    if (params.remove_ribo_rna && params.ribo_removal_tool == 'bowtie2_two_pass' && n_paired_end) {
+        log.warn "--ribo_removal_tool bowtie2_two_pass: ${n_paired_end} paired-end samplesheet rows get the single bowtie2 pass"
+    }
+
     FASTQ_QC_TRIM_FILTER_SETSTRANDEDNESS_UMI (
         ch_fastq_by_umi.umi,                        // ch_reads
         ch_fasta,                                   // ch_fasta
