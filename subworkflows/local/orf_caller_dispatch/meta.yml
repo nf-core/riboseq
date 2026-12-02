@@ -64,6 +64,9 @@ output:
   - rpbp_predictions:
       description: Per-sample Rp-Bp ORF predictions (empty unless --run_rpbp)
       pattern: "*.bed.gz"
+  - rpbp_labels:
+      description: Rp-Bp ORF labels from rpbp/preparegenome, the ORF type source for the catalogue (empty unless --run_rpbp)
+      pattern: "*.orfs-labels.annotated.tab.gz"
   - price_predictions:
       description: Cohort-level PRICE ORF TSV (empty unless --run_price)
       pattern: "*.tsv"

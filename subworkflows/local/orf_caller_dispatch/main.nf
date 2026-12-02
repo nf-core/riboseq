@@ -151,6 +151,7 @@ workflow ORF_CALLER_DISPATCH {
     // Rp-Bp
     //
     ch_rpbp_predictions = channel.empty()
+    ch_rpbp_labels      = channel.empty()
     if (params.run_rpbp) {
         log.warn "Rp-Bp is enabled via --run_rpbp. Expect roughly 20-24h per replicate at genome-wide scale because the Bayesian MCMC fit dominates; plan compute accordingly. Its score column (Bayes factor) is stable and is retained in the cross-caller rank aggregation."
 
@@ -166,6 +167,7 @@ workflow ORF_CALLER_DISPATCH {
             ch_fasta_gtf_multi_isoform
         )
         ch_rpbp_predictions = FASTA_GTF_BAM_RPBP.out.predicted
+        ch_rpbp_labels      = FASTA_GTF_BAM_RPBP.out.orfs_labels
     }
 
     //
@@ -266,6 +268,7 @@ workflow ORF_CALLER_DISPATCH {
     ribocode_predictions   = ch_ribocode_predictions   // [ meta, orf.txt          ] or empty
     ribotricer_predictions = ch_ribotricer_predictions // [ meta, orfs             ] or empty
     rpbp_predictions       = ch_rpbp_predictions       // [ meta, predicted        ] or empty
+    rpbp_labels            = ch_rpbp_labels            // [ meta, orfs-labels.tab.gz ] or empty
     price_predictions      = ch_price_predictions      // [ meta, orfs.tsv         ] or empty
     multiqc_files          = ch_multiqc_files
     versions               = ch_versions

@@ -538,6 +538,7 @@ workflow RIBOSEQ {
             ch_orf_tables,
             ch_fasta          .map { fasta -> [ [id: 'reference'], fasta ] },
             ch_full_hybrid_gtf.map { gtf   -> [ [id: 'reference'], gtf   ] },
+            ORF_CALLER_DISPATCH.out.rpbp_labels,
             !params.skip_orf_collapse
         )
         ch_multiqc_files = ch_multiqc_files.mix(ORFTABLE_FASTA_GTF_BUILDORFCATALOGUE.out.multiqc.collect{ tup -> tup[1] }.ifEmpty([]))
