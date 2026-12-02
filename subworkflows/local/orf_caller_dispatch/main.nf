@@ -11,8 +11,8 @@
 // Per-caller gating (params.skip_ribotish / params.run_*) lives here; the
 // downstream catalogue gating still lives at the call site.
 //
-// Emits one prediction channel per caller plus collected versions and
-// multiqc files. Predictions are empty channels for callers that did not run.
+// Emits one prediction channel per caller, the Rp-Bp ORF labels, and collected
+// versions and multiqc files. Each is empty for callers that did not run.
 //
 
 include { RIBOTISH_QUALITY as RIBOTISH_QUALITY_RIBOSEQ    } from '../../../modules/nf-core/ribotish/quality'
@@ -268,7 +268,7 @@ workflow ORF_CALLER_DISPATCH {
     ribocode_predictions   = ch_ribocode_predictions   // [ meta, orf.txt          ] or empty
     ribotricer_predictions = ch_ribotricer_predictions // [ meta, orfs             ] or empty
     rpbp_predictions       = ch_rpbp_predictions       // [ meta, predicted        ] or empty
-    rpbp_labels            = ch_rpbp_labels            // [ meta, orfs-labels.tab.gz ] or empty
+    rpbp_labels            = ch_rpbp_labels            // [ meta, orfs-labels      ] or empty
     price_predictions      = ch_price_predictions      // [ meta, orfs.tsv         ] or empty
     multiqc_files          = ch_multiqc_files
     versions               = ch_versions
