@@ -33,9 +33,6 @@
                     "r-dplyr": "1.1.4",
                     "r-ggplot2": "3.4.4"
                 },
-                "FASTQC": {
-                    "fastqc": "0.12.1"
-                },
                 "FASTQC_FILTERED": {
                     "fastqc": "0.12.1"
                 },
@@ -1477,7 +1474,7 @@
                 "fastqc-2_top_overrepresented_sequences_table.txt:md5,866e43bc353ad1a48a64a938c0915af2",
                 "fastqc-status-check-heatmap.txt:md5,a5ef6aca2c8747eb454ceb9c5159ff96",
                 "fastqc_adapter_content_plot.txt:md5,3abc616d79132a145b930369139ed707",
-                "fastqc_overrepresented_sequences_plot.txt:md5,38bba43a3bd85ff2b44cd9361f731645",
+                "fastqc_overrepresented_sequences_plot.txt:md5,d72521b52f82f986fba27b38d2cac782",
                 "fastqc_per_base_n_content_plot.txt:md5,6838f70b3c46ea81fff8b468aaee9a96",
                 "fastqc_per_base_sequence_quality_plot.txt:md5,1832e2bda2b0a6b3ecd500fa6b2076c0",
                 "fastqc_per_sequence_gc_content_plot_Counts.txt:md5,fd23231cc8963d6e7cca04bc81d385ef",
@@ -1487,7 +1484,7 @@
                 "fastqc_sequence_length_distribution_plot.txt:md5,20e078c791d061e2460e311a59f9e81d",
                 "multiqc_bowtie2_bowtie2_rrna.txt:md5,941007483df5ceb255c40ec266dbefda",
                 "multiqc_citations.txt:md5,bb84d10b42bcc3cd051ce1b6ed6dcde7",
-                "multiqc_fastqc.txt:md5,8990146f2a96767f70839c25055ab604",
+                "multiqc_fastqc.txt:md5,14457ff8b8cb530d65a6ee361e2043b1",
                 "multiqc_ribotish.txt:md5,21546543970095b3bcc6ab20ac0425e7",
                 "multiqc_ribowaltz_frames.txt:md5,fd8d579fb36a588575104b51e3570d25",
                 "multiqc_ribowaltz_metaprofile_start.txt:md5,6daec197356d6ac87b53b18b2eef130e",
