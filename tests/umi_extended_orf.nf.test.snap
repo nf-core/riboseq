@@ -48,7 +48,7 @@
                     "python": "3.12.11"
                 },
                 "FASTQC_FILTERED": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "FILTER_COUNTS_CANONICAL": {
                     "gawk": "5.3.1"
@@ -1617,7 +1617,7 @@
                 "fastqc-1_sequence_counts_plot.txt:md5,df2f6a0a578efde63a8e7f296624013f",
                 "fastqc-2-status-check-heatmap.txt:md5,65c9f28ef52be6bbffb18ae1968e7cc6",
                 "fastqc-2_adapter_content_plot.txt:md5,a838979158456dc107014b4518bdc850",
-                "fastqc-2_overrepresented_sequences_plot.txt:md5,3b5f3ed108dae38a95d1a4d0653bddc8",
+                "fastqc-2_overrepresented_sequences_plot.txt:md5,b14d71d0dbab7c9390af20c02a536816",
                 "fastqc-2_per_base_n_content_plot.txt:md5,76a5e275204054b71565618bd954e707",
                 "fastqc-2_per_base_sequence_quality_plot.txt:md5,edc5598666399b77ee6b75477b1d433e",
                 "fastqc-2_per_sequence_gc_content_plot_Counts.txt:md5,74019c214ffdb13f8e523619108ea0db",
