@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Added`
 
 - [#249](https://github.com/nf-core/riboseq/pull/249) - Add `--ribo_removal_tool bowtie2_two_pass`, which also removes short rRNA fragments from single-end reads ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#257](https://github.com/nf-core/riboseq/pull/257) - Add `orf_class_genomic` and `gffcompare_class_code` to the ORF catalogue, placing each ORF against the reference annotation independently of the callers ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Changed`
 
