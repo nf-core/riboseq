@@ -7,12 +7,13 @@ nextflow_pipeline {
     tag "novel_gtf"
     tag "extended_orf_analysis"
 
-    test("-profile test --novel_gtf <synthetic intergenic chr20 GTF> --extended_orf_analysis true") {
+    test("-profile test --novel_gtf <synthetic chr20 GTF: intergenic u + CSE1L j isoform> --gffcompare_class_codes u,j --extended_orf_analysis true") {
 
         when {
             params {
                 outdir                  = "$outputDir"
                 novel_gtf               = "${projectDir}/tests/data/novel_intergenic_chr20.gtf"
+                gffcompare_class_codes  = 'u,j'
                 extended_orf_analysis   = true
                 skip_stringtie          = true
                 // run_ribotricer left at default false: the chr20 test data
@@ -32,12 +33,28 @@ nextflow_pipeline {
 
             def hybrid_gtf            = file("${params.outdir}/transcript_assembly/stringtie/hybrid_reference.gtf")
             def ribotish_pred_all     = file("${params.outdir}/orf_predictions/ribotish_all/allsamples_pred.txt")
+            def tsvRows = { f ->
+                def data = f.readLines().findAll { line -> !line.startsWith('#') }
+                def cols = data[0].split('\t', -1) as List
+                data.drop(1).collect { line -> [cols, line.split('\t', -1) as List].transpose().collectEntries() }
+            }
+            def normalised = file("${params.outdir}/orf_predictions/catalogue/normalised").listFiles()
+                .findAll { f -> f.name.endsWith('.ribotish.normalised.tsv') }
+                .collectMany { f -> tsvRows(f) }
+            def jRows     = normalised.findAll { row -> row.transcript_id == 'TEST_J_TRANSCRIPT_1' }
+            def catalogue = tsvRows(file("${params.outdir}/orf_predictions/catalogue/cohort.catalogue.tsv"))
             assertAll(
                 { assert workflow.success},
                 { assert hybrid_gtf.exists() && hybrid_gtf.size() > 0 },
                 { assert hybrid_gtf.readLines().count { line -> line.contains('class_code "u"') } > 0 },
-                { assert hybrid_gtf.readLines().every { line -> !line.contains('class_code') || line.contains('class_code "u"') } },
+                { assert hybrid_gtf.readLines().count { line -> line.contains('class_code "j"') } > 0 },
+                { assert hybrid_gtf.readLines().every { line -> !line.contains('class_code') || line =~ /class_code "[uj]"/ } },
                 { assert ribotish_pred_all.exists() && ribotish_pred_all.size() > 0 },
+                // CSE1L j isoform: a known CDS that the callers label novel_u
+                { assert jRows },
+                { assert jRows.every { row -> row.gffcompare_class_code == 'j' } },
+                { assert jRows.any { row -> row.orf_class == 'novel_u' && row.orf_class_genomic in ['canonical_cds', 'cds_variant'] } },
+                { assert catalogue.any { row -> 'j' in row.gffcompare_class_code.tokenize(',') } },
                 { assert snapshot(
                     // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
                     removeNextflowVersion("$outputDir/pipeline_info/nf_core_riboseq_software_mqc_versions.yml"),

@@ -1,5 +1,5 @@
 {
-    "-profile test --novel_gtf <synthetic intergenic chr20 GTF> --extended_orf_analysis true": {
+    "-profile test --novel_gtf <synthetic chr20 GTF: intergenic u + CSE1L j isoform> --gffcompare_class_codes u,j --extended_orf_analysis true": {
         "content": [
             {
                 "AGAT_SPKEEPLONGESTISOFORM": {

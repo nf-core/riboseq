@@ -1,8 +1,34 @@
-## Intergenic w.r.t. Ensembl GRCh38 release 111 (chr20:11380000-11420000).
-## Used by tests/novel_gtf.nf.test to drive gffcompare class-u filter ->
-## hybrid GTF -> ORF caller wiring. If the Ensembl release pinned by the
-## test profile changes, verify this interval is still intergenic or the
-## class-u filter will silently produce an empty hybrid GTF.
+## Two novel transcripts against Ensembl GRCh38 release 111 chr20, used by
+## tests/novel_gtf.nf.test (--gffcompare_class_codes u,j):
+## - TEST_NOVEL_TRANSCRIPT_1: intergenic (chr20:11380000-11420000), class u.
+## - TEST_J_TRANSCRIPT_1: copy of CSE1L ENST00000396192 with the first-exon
+##   donor 20 bp inward, class j; carries a Ribo-TISH call equal to its CDS.
+## If the pinned Ensembl release changes, re-check both class codes.
 20	test	transcript	11380000	11420000	.	+	.	gene_id "TEST_NOVEL_GENE_1"; transcript_id "TEST_NOVEL_TRANSCRIPT_1";
 20	test	exon	11380000	11380500	.	+	.	gene_id "TEST_NOVEL_GENE_1"; transcript_id "TEST_NOVEL_TRANSCRIPT_1"; exon_number "1";
 20	test	exon	11419500	11420000	.	+	.	gene_id "TEST_NOVEL_GENE_1"; transcript_id "TEST_NOVEL_TRANSCRIPT_1"; exon_number "2";
+20	test	transcript	49046246	49096960	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; source_isoform "ENST00000396192"; source_gene "CSE1L";
+20	test	exon	49046246	49046403	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "1";
+20	test	exon	49058453	49058548	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "2";
+20	test	exon	49063202	49063344	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "3";
+20	test	exon	49066192	49066293	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "4";
+20	test	exon	49066365	49066510	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "5";
+20	test	exon	49067190	49067280	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "6";
+20	test	exon	49068715	49068822	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "7";
+20	test	exon	49070205	49070297	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "8";
+20	test	exon	49072568	49072697	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "9";
+20	test	exon	49074785	49074850	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "10";
+20	test	exon	49075318	49075520	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "11";
+20	test	exon	49076980	49077064	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "12";
+20	test	exon	49078561	49078622	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "13";
+20	test	exon	49084026	49084162	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "14";
+20	test	exon	49085283	49085386	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "15";
+20	test	exon	49088009	49088106	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "16";
+20	test	exon	49089247	49089397	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "17";
+20	test	exon	49089538	49089746	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "18";
+20	test	exon	49090742	49090839	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "19";
+20	test	exon	49090937	49091022	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "20";
+20	test	exon	49092046	49092127	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "21";
+20	test	exon	49094140	49094286	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "22";
+20	test	exon	49094732	49094963	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "23";
+20	test	exon	49096349	49096960	.	+	.	gene_id "TEST_J_GENE_1"; transcript_id "TEST_J_TRANSCRIPT_1"; exon_number "24";
