@@ -1,0 +1,112 @@
+name: "mmseqs_easycluster"
+description: Cluster sequences using MMSeqs2 easy cluster.
+keywords:
+  - protein sequence
+  - databases
+  - clustering
+  - searching
+  - mmseqs2
+tools:
+  - "mmseqs":
+      description: "MMseqs2: ultra fast and sensitive sequence search and clustering suite"
+      homepage: "https://github.com/soedinglab/MMseqs2"
+      documentation: "https://mmseqs.com/latest/userguide.pdf"
+      tool_dev_url: "https://github.com/soedinglab/MMseqs2"
+      doi: "10.1093/bioinformatics/btw006"
+      licence:
+        - "GPL v3"
+      identifier: biotools:mmseqs
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'test', single_end:false ]`
+    - sequence:
+        type: file
+        description: Input sequence file in FASTA/FASTQ format for clustering
+        ontologies:
+          - edam: http://edamontology.org/format_1920 # FASTA
+output:
+  representatives:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'test', single_end:false ]`
+      - "*rep_seq.fasta":
+          type: file
+          description: a fasta file containing the cluster representatives
+          ontologies:
+            - edam: http://edamontology.org/format_1929 # FASTA
+  fasta:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'test', single_end:false ]`
+      - "*all_seqs.fasta":
+          type: file
+          description: a fasta-like file per cluster
+          ontologies:
+            - edam: http://edamontology.org/format_1929 # FASTA
+  tsv:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'test', single_end:false ]`
+      - "*.tsv":
+          type: file
+          description: an adjacency list file containing the clusters
+          ontologies:
+            - edam: http://edamontology.org/format_3475 # TSV
+  versions_mmseqs:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - mmseqs:
+          type: string
+          description: The name of the tool
+      - mmseqs version:
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - mmseqs:
+          type: string
+          description: The name of the tool
+      - mmseqs version:
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@Joon-Klaps"
+maintainers:
+  - "@Joon-Klaps"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/mmseqs2:20.ae60e--0746edfc81192f32
+      build_id: bd-0746edfc81192f32_1
+      scan_id: sc-33a51d9e327f51ee_1
+    linux/arm64:
+      name: community.wave.seqera.io/library/mmseqs2:20.ae60e--1a2ed8d09d2e9938
+      build_id: bd-1a2ed8d09d2e9938_1
+      scan_id: sc-2a0108d6989703be_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/mmseqs2:20.ae60e--01cb3cb4aab5089f
+      build_id: bd-01cb3cb4aab5089f_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/16/161e2ded0fc1b8d724333808695d7da12a8643668a59b652796e7a51ff9b4f3e/data
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/mmseqs2:20.ae60e--672a1de26ee37884
+      build_id: bd-672a1de26ee37884_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/db/dbd22124e4588c2d700310059db732b877a434e81679ae9d521137fdbb7e2afb/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/mmseqs/easycluster/.conda-lock/linux_amd64-bd-0746edfc81192f32_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/mmseqs/easycluster/.conda-lock/linux_arm64-bd-1a2ed8d09d2e9938_1.txt

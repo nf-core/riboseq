@@ -1,0 +1,160 @@
+{
+    "mmseqs/easycluster - sarscov2 - proteome - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_rep_seq.fasta:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_all_seqs.fasta:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        "MMSEQS_EASYCLUSTER",
+                        "mmseqs",
+                        "20.ae60e"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_all_seqs.fasta:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "representatives": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_rep_seq.fasta:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_mmseqs": [
+                    [
+                        "MMSEQS_EASYCLUSTER",
+                        "mmseqs",
+                        "20.ae60e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-25T21:07:00.782192137",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "mmseqs/easycluster - sarscov2 - proteome": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_rep_seq.fasta:md5,8918b8bc645bc3bde7974375c92ef539"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_all_seqs.fasta:md5,3abefc5bf87ad04b54a147a6c35af375"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_cluster.tsv:md5,1cad5ce35cf71f8c438fd3ec5a786946"
+                    ]
+                ],
+                "3": [
+                    [
+                        "MMSEQS_EASYCLUSTER",
+                        "mmseqs",
+                        "20.ae60e"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_all_seqs.fasta:md5,3abefc5bf87ad04b54a147a6c35af375"
+                    ]
+                ],
+                "representatives": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_rep_seq.fasta:md5,8918b8bc645bc3bde7974375c92ef539"
+                    ]
+                ],
+                "tsv": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_cluster.tsv:md5,1cad5ce35cf71f8c438fd3ec5a786946"
+                    ]
+                ],
+                "versions_mmseqs": [
+                    [
+                        "MMSEQS_EASYCLUSTER",
+                        "mmseqs",
+                        "20.ae60e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-25T21:06:55.710891765",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}
