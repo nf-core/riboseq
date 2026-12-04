@@ -136,7 +136,10 @@ nextflow run nf-core/riboseq --ribo_removal_tool sortmerna ...
 
 By default, [rRNA databases](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases) defined in the SortMeRNA GitHub repo are used. You can see an example in the pipeline GitHub repository in `assets/rrna-db-defaults.txt` which is used by default via the `--ribo_database_manifest` parameter.
 
-SortMeRNA runs with `--no-best --num_alignments 1`, so each read stops at its first rRNA alignment and is counted against the first database in the manifest that it matches, rather than its best match. To restore the best-alignment search, override the arguments in a [custom config](#custom-tool-arguments), keeping `-v --index 0` so the pre-built index is reused:
+> [!NOTE]
+> The default databases are based on SILVA 119, which requires [licensing for commercial use](https://www.arb-silva.de/silva-license-information). SILVA 138+ uses CC-BY 4.0 licensing that freely permits commercial use with attribution. If you have licensing concerns, consider using Bowtie2 with custom rRNA reference sequences via `--ribo_removal_tool bowtie2`.
+
+SortMeRNA runs with `--no-best --num_alignments 1`, so each read stops at its first rRNA alignment and is counted against the first database in the manifest that it matches, rather than its best match. To restore the best-alignment search, override the arguments in a [custom config](#custom-tool-arguments), keeping `-v --index 0` so the index built or supplied for the run is reused:
 
 ```groovy
 process {
@@ -145,9 +148,6 @@ process {
     }
 }
 ```
-
-> [!NOTE]
-> The default databases are based on SILVA 119, which requires [licensing for commercial use](https://www.arb-silva.de/silva-license-information). SILVA 138+ uses CC-BY 4.0 licensing that freely permits commercial use with attribution. If you have licensing concerns, consider using Bowtie2 with custom rRNA reference sequences via `--ribo_removal_tool bowtie2`.
 
 ### Bowtie2
 
