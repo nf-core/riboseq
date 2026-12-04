@@ -1,0 +1,52 @@
+nextflow_pipeline {
+
+    name "Test the Rp-Bp catalogue wiring with -stub"
+    script "../main.nf"
+    tag "pipeline"
+    tag "pipeline_riboseq"
+    tag "orf_catalogue"
+    tag "rpbp"
+    tag "extended_orf_analysis"
+
+    options "-stub"
+
+    test("-profile test -stub --extended_orf_analysis true --run_rpbp true") {
+
+        when {
+            params {
+                outdir                = "$outputDir"
+                // Explicit strandedness: inference reads Salmon output, which a stub leaves empty.
+                input                 = "${projectDir}/tests/data/samplesheet_explicit_strandedness.csv"
+                extended_orf_analysis = true
+                run_rpbp              = true
+                min_trimmed_reads     = 0
+            }
+        }
+
+        then {
+            def normalised = new File("${params.outdir}/orf_predictions/catalogue/normalised")
+            def rpbp_normalised = normalised.exists() ? normalised.list().findAll { it.contains('.rpbp.normalised.') } : []
+            // The stub never reads its inputs, so check that each Rp-Bp normalise task staged the labels.
+            def rpbp_tasks = []
+            new File("${launchDir}/work").eachDir { d1 -> d1.eachDir { d2 ->
+                def names = d2.list() as List
+                if (names.any { it.endsWith('.rpbp.normalised.tsv') }) {
+                    rpbp_tasks << names.any { it.endsWith('.orfs-labels.annotated.tab.gz') }
+                }
+            } }
+            assertAll(
+                { assert workflow.success },
+                { assert rpbp_normalised.any { it.endsWith('.tsv') } },
+                { assert rpbp_tasks && rpbp_tasks.every() },
+                { assert file("${params.outdir}/orf_predictions/catalogue/cohort.catalogue.tsv").exists() }
+            )
+        }
+
+        cleanup {
+            if (System.getenv("NFT_PROFILE")?.contains("docker")) {
+                "docker system prune -a -f --volumes".execute()
+            }
+            new File("${launchDir}").deleteDir()
+        }
+    }
+}
