@@ -527,10 +527,10 @@ Produced only when `--run_price true` is set. PRICE is invoked once across the r
 
 - `orf_predictions/catalogue/normalised/`
   - `*.normalised.bed12`: per-sample, per-caller BED12 of called ORFs in genomic coordinates (multi-exon blocks for spliced ORFs).
-  - `*.normalised.tsv`: matching sidecar with caller, sample id, ORF class (`canonical_cds`, `uORF`, `uoORF`, `dORF`, `doORF`, `intORF`, `novel_u`, `other`), amino-acid length, the caller's score, the caller's own label in `orf_type_native`, and the `is_smorf` length flag.
+  - `*.normalised.tsv`: matching sidecar with caller, sample id, ORF class (`canonical_cds`, `uORF`, `uoORF`, `dORF`, `doORF`, `intORF`, `novel_u`, `other`), amino-acid length, the caller's score, the caller's own label in `orf_type_native`, the `is_smorf` length flag, and the genomic columns `orf_class_genomic` and `gffcompare_class_code` ([below](#genomic-orf-class)).
 - `orf_predictions/catalogue/`
   - `*.catalogue.bed12`: merged, deduplicated ORF catalogue (BED12, stable `orf_NNNNNNNN` ids in column 4).
-  - `*.catalogue.tsv`: per-ORF table with `called_by_<caller>` binary columns for every caller in the runtime-enabled set and `score_<caller>` columns for Ribo-TISH / RiboCode / Rp-Bp / PRICE (Ribotricer scores are excluded). Includes `orf_class`, `aa_length`, `is_smorf`, host `gene_id` and `transcript_id`, plus `orf_type_native` listing every caller-native label in the cluster.
+  - `*.catalogue.tsv`: per-ORF table with `called_by_<caller>` binary columns for every caller in the runtime-enabled set and `score_<caller>` columns for Ribo-TISH / RiboCode / Rp-Bp / PRICE (Ribotricer scores are excluded). Includes `orf_class`, `aa_length`, `is_smorf`, host `gene_id` and `transcript_id`, plus `orf_type_native` listing every caller-native label in the cluster, the representative's `orf_class_genomic`, and every member's `gffcompare_class_code`.
   - `*.orf_to_gene.tsv`: ORF-to-gene mapping. An ORF that maps to multiple host transcripts/genes gets multiple rows here; downstream gene-level aggregation collapses by `gene_id`.
   - `*.catalogue.aa.fasta`: amino-acid FASTA of every catalogue ORF, keyed by `orf_NNNNNNNN`. Produced by `bedtools getfasta` on the merged BED12 followed by `seqkit translate`.
   - `*.catalogue.mqc.tsv`: per-class ORF counts surfaced as a MultiQC custom-content table.
@@ -543,11 +543,38 @@ Produced only when `--extended_orf_analysis true` is set and at least one ORF ca
 
 - **Annotated CDS** are grouped by `transcript_id` and then clustered by 80% reciprocal overlap within the transcript, so different intron chains aren't merged into a single entry while a short truncated variant still stays a separate row from the full-length CDS.
 - **Transcript-anchored ORFs** (`uORF`, `uoORF`, `dORF`, `doORF`, `intORF`, `other`) are collapsed by transcript, strand and outer span.
-- **Novel intergenic ORFs** are clustered by 80% reciprocal overlap on the outer genomic span.
+- **ORFs without an annotated CDS on their transcript** (`novel_u`: novel transcripts and annotated non-coding ones) are clustered by 80% reciprocal overlap on their exon blocks.
 - **Small ORFs** (`is_smorf`, i.e. `aa_length` ≤ `--smorf_max_aa`, default 100) are additionally peptide-level deduplicated with MMseqs2 (`--min-seq-id 0.9 -c 0.8`) on the `*.catalogue.aa.fasta` (from `bedtools getfasta` + `seqkit translate`), folding each multi-member cluster to one representative (GENCODE convention, Mudge et al. 2022). `--skip_orf_collapse` publishes the coordinate-merged catalogue without this step.
 - **Cross-caller consensus** is recorded by setting `called_by_<caller> = 1` for every caller that contributed a member of the cluster, plus a per-caller score column.
 
-`orf_class` is purely positional and never encodes length; use `is_smorf` to select small ORFs. Not every caller can report every class — Ribo-TISH's `5'UTR` covers both `uORF` and `uoORF`, and PRICE's vocabulary has no `doORF` — so a class missing for one caller is a tool limitation rather than evidence about the ORF. `orf_type_native` preserves each caller's own label so these decisions stay auditable.
+`orf_class` is purely positional and never encodes length; use `is_smorf` to select small ORFs. Not every caller can report every class — Ribo-TISH's `5'UTR` covers both `uORF` and `uoORF`, PRICE's vocabulary has no `doORF`, and Rp-Bp's `Overlap` and `Suspect` are `other` — so a class missing for one caller is a tool limitation rather than evidence about the ORF. `orf_type_native` preserves each caller's own label so these decisions stay auditable.
+
+#### Genomic ORF class
+
+`orf_class_genomic` places each ORF against the reference annotation (the `--gtf` transcripts, not the novel ones), strand- and frame-aware and independently of the caller and of the transcript the ORF was called on. `gffcompare_class_code` is the gffcompare class code of the novel transcript the ORF was called on, empty for ORFs on reference transcripts. Together they show when a `novel_u` ORF is a known protein: with `--gffcompare_class_codes` including `j`, an ORF on a new isoform of a known gene comes out `novel_u`, while `orf_class_genomic` reads `canonical_cds` or `cds_variant`.
+
+| `orf_class_genomic` | Against a same-strand reference transcript                                              |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| `canonical_cds`     | exon blocks equal its CDS (3′ end ±3 bp for the stop codon)                             |
+| `cds_variant`       | ends at its CDS stop, otherwise different (extension, truncation, alternative splicing) |
+| `cds_inframe`       | other stop; at least half of the bases shared with the CDS are in its frame             |
+| `intORF`            | inside the CDS, entirely out of frame                                                   |
+| `uoORF` / `doORF`   | starts upstream / ends downstream of the CDS, overlapping it out of frame               |
+| `uORF` / `dORF`     | on its exons, entirely upstream / downstream of the CDS                                 |
+| `ncORF`             | on a non-coding transcript, touching no coding CDS                                      |
+| `other`             | on its exons, none of the above                                                         |
+| `intronic`          | within its span, on none of its exons                                                   |
+| `antisense`         | no same-strand transcript; overlaps an opposite-strand one                              |
+| `intergenic`        | overlaps no reference transcript                                                        |
+
+The most specific class over all reference transcripts wins, in table order. Points to note:
+
+- `canonical_cds` is stricter than in `orf_class`, which also holds extended and truncated calls (here `cds_variant`); `other` differs between the two columns too.
+- A catalogue row reports its representative's class, so a gene's main ORF can read `cds_variant` when the representative is an extended call.
+- `cds_inframe` has no minimum overlap: a short in-frame overlap qualifies.
+- CDSs on `nonsense_mediated_decay` and `non_stop_decay` transcripts do not count as coding, so an annotated call on such an isoform usually reads `cds_inframe` or `cds_variant`; add `--noncoding-biotypes ''` to the normaliser's `ext.args` to count them.
+- A catalogue row's `gffcompare_class_code` lists the codes of every merged member; the small-ORF collapse folds members across loci, so a code can come from any of them.
+- Both columns are empty for an ORF on a chromosome the GTF does not cover, or whose exon blocks the normaliser could not recover.
 
 Host `gene_id` and `transcript_id` are resolved, and transcript-coordinate calls lifted to the genome, against the union of the full multi-isoform annotation (`--gtf`) and the filtered novel transcripts. The callers do not all receive the same annotation (PRICE takes the full multi-isoform reference, the genome-BAM callers the canonical backbone), so only that union covers every transcript an ORF can be reported on. It is also the reference the ORF-level DTE RNA denominator is quantified against, so catalogue gene ids join directly against that matrix.
 
