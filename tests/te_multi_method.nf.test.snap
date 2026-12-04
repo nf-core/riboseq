@@ -25,7 +25,7 @@
                     "r-ggplot2": "3.4.4"
                 },
                 "FASTQC_FILTERED": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "FILTER_COUNTS_CANONICAL": {
                     "gawk": "5.3.1"
@@ -1455,7 +1455,7 @@
                 "fastqc-1_sequence_counts_plot.txt:md5,9e4c3869a03b6e5975b13b9ee0a461bd",
                 "fastqc-2-status-check-heatmap.txt:md5,c4300b1afebf1c6c8a230fe9f41ccf3a",
                 "fastqc-2_adapter_content_plot.txt:md5,e49300945f8007ae50fbf043865e26f0",
-                "fastqc-2_overrepresented_sequences_plot.txt:md5,98880f383360b26e2de0b431b8b4a113",
+                "fastqc-2_overrepresented_sequences_plot.txt:md5,4fc44031322f6f1d1dfc47192f13947b",
                 "fastqc-2_per_base_n_content_plot.txt:md5,2de78fbc3c4d3589665443427c09c0fc",
                 "fastqc-2_per_base_sequence_quality_plot.txt:md5,bed9842d33463db1619ac9fb1fbab38a",
                 "fastqc-2_per_sequence_gc_content_plot_Counts.txt:md5,a8d30d6de1c5083a84cd0da54ae6337b",
