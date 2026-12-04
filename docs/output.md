@@ -572,7 +572,16 @@ The most specific class over all reference transcripts wins, in table order. Poi
 - `canonical_cds` is stricter than in `orf_class`, which also holds extended and truncated calls (here `cds_variant`); `other` differs between the two columns too.
 - A catalogue row reports its representative's class, so a gene's main ORF can read `cds_variant` when the representative is an extended call.
 - `cds_inframe` has no minimum overlap: a short in-frame overlap qualifies.
-- CDSs on `nonsense_mediated_decay` and `non_stop_decay` transcripts do not count as coding, so an annotated call on such an isoform usually reads `cds_inframe` or `cds_variant`; add `--noncoding-biotypes ''` to the normaliser's `ext.args` to count them.
+- CDSs on `nonsense_mediated_decay` and `non_stop_decay` transcripts do not count as coding, so an annotated call on such an isoform usually reads `cds_inframe` or `cds_variant`. To count them, pass a custom config with `-c` that keeps the pipeline's `--smorf-max-aa`:
+
+  ```groovy
+  process {
+      withName: '.*:ORFTABLE_FASTA_GTF_BUILDORFCATALOGUE:CUSTOM_ORFNORMALISE' {
+          ext.args = { "--smorf-max-aa ${params.smorf_max_aa} --noncoding-biotypes ''" }
+      }
+  }
+  ```
+
 - A catalogue row's `gffcompare_class_code` lists the codes of every merged member; the small-ORF collapse folds members across loci, so a code can come from any of them.
 - Both columns are empty for an ORF on a chromosome the GTF does not cover, or whose exon blocks the normaliser could not recover.
 
