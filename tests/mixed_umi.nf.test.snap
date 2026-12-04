@@ -12,7 +12,7 @@
                     "python": "3.10.4"
                 },
                 "FASTQC": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "GFFREAD_CANONICAL": {
                     "gffread": "0.12.7"
@@ -374,7 +374,7 @@
                 "SRX11780885.transcriptome.sorted.bam.idxstats:md5,2d3de8607dbbf5150c3cfc4a20707f1d",
                 "fastqc-status-check-heatmap.txt:md5,3064091de4289156bf513ba583d7f888",
                 "fastqc_adapter_content_plot.txt:md5,14490423fd447a0ad18ddf5550827738",
-                "fastqc_overrepresented_sequences_plot.txt:md5,79854923998c980317d9cacfa9aeba5e",
+                "fastqc_overrepresented_sequences_plot.txt:md5,469ce5494b1e2b0d562fc2f8bb393ef5",
                 "fastqc_per_base_n_content_plot.txt:md5,cd9d816ba635f5def4b973f1b1859f29",
                 "fastqc_per_base_sequence_quality_plot.txt:md5,8b58b441283b94b9dffb05c10c531db9",
                 "fastqc_per_sequence_gc_content_plot_Counts.txt:md5,b3463bf63fb1726cf3f88ad4bb4e3ed3",
@@ -383,7 +383,7 @@
                 "fastqc_sequence_counts_plot.txt:md5,0b582e25bfcd5f6097540dbf5afc27fb",
                 "fastqc_sequence_length_distribution_plot.txt:md5,aadb96388fba2387cbe85bee33afa520",
                 "multiqc_citations.txt:md5,a3ca9383f79d4aed38d9b7e7cb5ea353",
-                "multiqc_fastqc.txt:md5,4df74bb164c259f33ccd64c20e0ad35b",
+                "multiqc_fastqc.txt:md5,332c6a47e22b49c84bcba5854d38f927",
                 "multiqc_samtools_flagstat.txt:md5,5a7842a70ddf9187fed6a915ad81cfd8",
                 "multiqc_samtools_idxstats.txt:md5,5237b8d85f6734b706530f91b7994e3c",
                 "multiqc_samtools_stats.txt:md5,8c6f65521dd581e46c767f0deef7142b",
