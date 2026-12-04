@@ -42,6 +42,7 @@ nextflow_pipeline {
                 .findAll { f -> f.name.endsWith('.ribotish.normalised.tsv') }
                 .collectMany { f -> tsvRows(f) }
             def jRows     = normalised.findAll { row -> row.transcript_id == 'TEST_J_TRANSCRIPT_1' }
+            def refRows   = normalised.findAll { row -> !row.transcript_id.startsWith('TEST_') }
             def catalogue = tsvRows(file("${params.outdir}/orf_predictions/catalogue/cohort.catalogue.tsv"))
             assertAll(
                 { assert workflow.success},
@@ -54,6 +55,8 @@ nextflow_pipeline {
                 { assert jRows },
                 { assert jRows.every { row -> row.gffcompare_class_code == 'j' } },
                 { assert jRows.any { row -> row.orf_class == 'novel_u' && row.orf_class_genomic in ['canonical_cds', 'cds_variant'] } },
+                { assert refRows },
+                { assert refRows.every { row -> row.gffcompare_class_code == '' } },
                 { assert catalogue.any { row -> 'j' in row.gffcompare_class_code.tokenize(',') } },
                 { assert snapshot(
                     // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
