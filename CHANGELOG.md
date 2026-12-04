@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Fixed`
 
 - [#256](https://github.com/nf-core/riboseq/pull/256) - Classify Rp-Bp ORFs from Rp-Bp's own ORF labels instead of treating every Rp-Bp ORF as a canonical CDS ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#258](https://github.com/nf-core/riboseq/pull/258) - Stop nf-test runs warning that `--modules_testdata_base_path` is an invalid parameter ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Dependencies`
 
