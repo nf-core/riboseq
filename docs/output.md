@@ -361,6 +361,7 @@ Produced only when `--run_ribotricer true` is set. Ribotricer is opt-in because 
   - `*_read_length_dist.pdf`: PDF-format read length distribution as quality control
   - `*_metagene_plots.pdf`: Metagene plots for quality control
   - `*_protocol.txt`: txt file containing inferred protocol if it was inferred (not supplied as input)
+  - `*_bam_summary.txt`: Read counts in total and per read length; lengths with fewer than `--meta-min-reads` reads are not used
   - `*_metagene_profiles_5p.tsv`: Metagene profile aligning with the start codon
   - `*_metagene_profiles_3p.tsv`: Metagene profile aligning with the stop codon
 - `other/ribotricer/`
