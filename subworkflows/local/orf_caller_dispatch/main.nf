@@ -137,13 +137,11 @@ workflow ORF_CALLER_DISPATCH {
         RIBOTRICER_PREPAREORFS(
             ch_ribotricer_annotation
         )
-        ch_versions = ch_versions.mix(RIBOTRICER_PREPAREORFS.out.versions)
 
         RIBOTRICER_DETECTORFS(
-            ch_bams_for_analysis,
+            ch_bams_for_analysis.map { meta, bam, bai -> [ meta, bam, bai, meta.strandedness ] },
             RIBOTRICER_PREPAREORFS.out.candidate_orfs
         )
-        ch_versions = ch_versions.mix(RIBOTRICER_DETECTORFS.out.versions)
         ch_ribotricer_predictions = RIBOTRICER_DETECTORFS.out.orfs
     }
 

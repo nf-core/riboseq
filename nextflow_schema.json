@@ -486,7 +486,7 @@
                 },
                 "extra_ribotricer_detectorfs_args": {
                     "type": "string",
-                    "description": "Extra arguments to pass to the ribotricer detect-orfs command in addition to defaults defined by the pipeline."
+                    "description": "Extra arguments to pass to the ribotricer detect-orfs command in addition to defaults defined by the pipeline, e.g. `--meta-min-reads 10000` for low-depth samples."
                 },
                 "extra_ribocode_gtfupdate_args": {
                     "type": "string",
