@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | ------------- | ----------- | ----------- |
 | `FastQC`      | 0.12.1      | 0.13.0      |
 | `MMseqs2`     | 18.8cc5c    | 20.ae60e    |
+| `Ribotricer`  | 1.3.3       | 1.6.0       |
 | `Trim Galore` | 2.3.0       | 2.7.0       |
 
 ### `Deprecated`
