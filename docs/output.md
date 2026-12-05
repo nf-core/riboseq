@@ -387,10 +387,12 @@ If this step fails with `ERROR: metaplots created config file with no data`, it 
 --extra_ribocode_metaplots_args '-pv1 0.05 -pv2 0.05 -f0_percent 0.5'
 ```
 
-Check the metaplots PDF output to verify that your data shows reasonable periodicity before relaxing thresholds further. The riboWaltz QC plots (frame distribution and metaprofiles) can also help you assess data quality.
+Check the metaplots PDF output to verify that your data shows reasonable periodicity before relaxing thresholds further. The [riboWaltz QC](#ribowaltz-qc) plots (frame distribution and metaprofiles) can also help you assess data quality.
 :::
 
 ### riboWaltz QC
+
+Produced unless `--skip_ribowaltz` is set.
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -405,7 +407,6 @@ Check the metaplots PDF output to verify that your data shows reasonable periodi
   - `*.frames_stratified.pdf`: P-site frame distribution for each read length per sample
   - `*.codon_usage.pdf`: Codon usage index per sample
   - `*.tsv`: The data behind each plot, one TSV per PDF, which feed the riboWaltz section of the MultiQC report
-
   </details>
 
 ## Novel transcript discovery (StringTie / hybrid GTF)
