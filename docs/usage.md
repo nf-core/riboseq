@@ -139,6 +139,16 @@ By default, [rRNA databases](https://github.com/biocore/sortmerna/tree/master/da
 > [!NOTE]
 > The default databases are based on SILVA 119, which requires [licensing for commercial use](https://www.arb-silva.de/silva-license-information). SILVA 138+ uses CC-BY 4.0 licensing that freely permits commercial use with attribution. If you have licensing concerns, consider using Bowtie2 with custom rRNA reference sequences via `--ribo_removal_tool bowtie2`.
 
+SortMeRNA runs with `--no-best --num_alignments 1`, so each read stops at its first rRNA alignment and is counted against the first database in the manifest that it matches, rather than its best match. To restore the best-alignment search, override the arguments in a [custom config](#custom-tool-arguments), keeping `-v --index 0` so the index built or supplied for the run is reused:
+
+```groovy
+process {
+    withName: SORTMERNA {
+        ext.args = '--num_alignments 1 -v --index 0'
+    }
+}
+```
+
 ### Bowtie2
 
 [Bowtie2](https://github.com/BenLangmead/bowtie2) performs alignment-based filtering against rRNA reference sequences. Reads that align to the rRNA references are filtered out, and unaligned reads are kept for downstream analysis. This option also requires an rRNA database manifest file specified via `--ribo_database_manifest`.
