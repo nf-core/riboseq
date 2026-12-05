@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- [#130](https://github.com/nf-core/riboseq/issues/130) - **Breaking:** riboWaltz QC plots and tables are published to `riboseq_qc/ribowaltz/` instead of `psites/ribowaltz/ribowaltz_qc/` ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#105](https://github.com/nf-core/riboseq/pull/105) - Run SortMeRNA with `--no-best` so each read stops at its first rRNA alignment instead of searching for the best one ([@JackCurragh](https://github.com/JackCurragh))
 - [#240](https://github.com/nf-core/riboseq/pull/240) - Bump pipeline version to 2.1.0dev ([@pinin4fjords](https://github.com/pinin4fjords))
 - [#247](https://github.com/nf-core/riboseq/pull/247) - Template update for nf-core/tools v4.2.2 ([@nf-core-bot](https://github.com/nf-core-bot), [@FelixKrueger](https://github.com/FelixKrueger))
