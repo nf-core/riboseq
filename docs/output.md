@@ -38,6 +38,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
     - [Ribo-TISH quality](#ribo-tish-quality)
     - [Ribotricer detect-orfs QC outputs](#ribotricer-detect-orfs-qc-outputs)
     - [RiboCode metaplots](#ribocode-metaplots)
+    - [riboWaltz QC](#ribowaltz-qc)
   - [Novel transcript discovery (StringTie / hybrid GTF)](#novel-transcript-discovery-stringtie--hybrid-gtf)
   - [Hybrid STAR alignment](#hybrid-star-alignment)
   - [ORF predictions](#orf-predictions)
@@ -386,8 +387,27 @@ If this step fails with `ERROR: metaplots created config file with no data`, it 
 --extra_ribocode_metaplots_args '-pv1 0.05 -pv2 0.05 -f0_percent 0.5'
 ```
 
-Check the metaplots PDF output to verify that your data shows reasonable periodicity before relaxing thresholds further. The riboWaltz QC plots (frame distribution and metaprofiles) can also help you assess data quality.
+Check the metaplots PDF output to verify that your data shows reasonable periodicity before relaxing thresholds further. The [riboWaltz QC](#ribowaltz-qc) plots (frame distribution and metaprofiles) can also help you assess data quality.
 :::
+
+### riboWaltz QC
+
+Produced unless `--skip_ribowaltz` is set.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `riboseq_qc/ribowaltz/`
+  - `*.length_distribution.pdf`: Distribution of read lengths per sample
+  - `*.ends_heatmap.pdf`: Meta-heatmaps of read extremities around start and stop codons for each read length
+  - `*.length_bins_for_psite.pdf`: Distribution of read lengths used to derive P-site offsets per sample
+  - `*.psite_region.pdf`: P-site region distribution per sample
+  - `*.metaprofile_psite.pdf`: P-site metaprofiles around start and stop codons per sample
+  - `*.frames.pdf`: P-site frame distribution per sample
+  - `*.frames_stratified.pdf`: P-site frame distribution for each read length per sample
+  - `*.codon_usage.pdf`: Codon usage index per sample
+  - `*.tsv`: The data behind each plot, one TSV per PDF, which feed the riboWaltz section of the MultiQC report
+  </details>
 
 ## Novel transcript discovery (StringTie / hybrid GTF)
 
@@ -621,17 +641,10 @@ P-sites are identified by passing transcriptome-level alignment BAM files to rib
   - `*nt_coverage_psite.tsv`: TSV file with CDS P-site in-frame counts for each transcript, excluding P-sites within defined distances to start and stop codons (defined by passing `--exclude_start` and `--exclude_stop` with the number of nucleotides)
 - `psites/ribowaltz/offset_plot/<SAMPLE>/`
   - `*.pdf`: P-site offset plots for each read length
-- `psites/ribowaltz/ribowaltz_qc/`
-  - `*.length_distribution.pdf`: Distribution of read lengths per sample
-  - `*.ends_heatmap.pdf`: Meta-heatmaps of read extremities around start and stop codons for each read length
-  - `*.length_bins_for_psite.pdf`: Distribution of read lengths used to derive P-site offsets per sample
-  - `*.psite_region.pdf`: P-site region distribution per sample
-  - `*.metaprofile_psite.pdf`: P-site metaprofiles around start and stop codons per sample
-  - `*.frames.pdf`: P-site frame distribution per sample
-  - `*.frames_stratified.pdf`: P-site frame distribution for each read length per sample
-  - `*.codon_usage.pdf`: Codon usage index per sample
 
   </details>
+
+riboWaltz's QC plots and their data are published to `riboseq_qc/ribowaltz/` (see [riboWaltz QC](#ribowaltz-qc)).
 
 ### plastid
 
