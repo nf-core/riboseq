@@ -65,6 +65,7 @@ quantification/salmon_te_pseudo/**/*.rds
 quantification/salmon_te_pseudo/salmon.merged.te_pseudo.*.tsv
 quantification/inframe_psite/*
 riboseq_qc/ribotish/*_qual.pdf
+riboseq_qc/ribowaltz/*.pdf
 psites/ribowaltz/**/*.pdf
 psites/plastid/*/*
 translational_efficiency/anota2seq/*.{buffering,total_mRNA,translated_mRNA,translation}.anota2seq.results.tsv
