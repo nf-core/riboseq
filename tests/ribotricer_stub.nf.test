@@ -29,25 +29,30 @@ nextflow_pipeline {
             def orfs = list_dir('orf_predictions/ribotricer')
             def qc = list_dir('riboseq_qc/ribotricer')
             def normalised = list_dir('orf_predictions/catalogue/normalised')
-            def versions = file("${params.outdir}/pipeline_info/nf_core_riboseq_software_mqc_versions.yml").text
-            // Catches a wrong-sized DETECTORFS input where Nextflow only warns.
+            def versions_file = file("${params.outdir}/pipeline_info/nf_core_riboseq_software_mqc_versions.yml")
+            def versions = versions_file.exists() ? versions_file.text : ''
             def nf_log = new File("${launchDir}/meta/nextflow.log")
             def log_text = (workflow.stdout + workflow.stderr).join('\n') + (nf_log.exists() ? nf_log.text : '')
             def merged_beds = []
-            new File("${launchDir}/work").eachDir { d1 -> d1.eachDir { d2 ->
-                def beds = new File(d2, 'beds')
-                if (beds.isDirectory()) {
-                    merged_beds += beds.list().findAll { it.endsWith('.ribotricer.normalised.bed12') }
-                }
-            } }
+            def work_dir = new File("${launchDir}/work")
+            if (work_dir.isDirectory()) {
+                work_dir.eachDir { d1 -> d1.eachDir { d2 ->
+                    def beds = new File(d2, 'beds')
+                    if (beds.isDirectory()) {
+                        merged_beds += beds.list().findAll { it.endsWith('.ribotricer.normalised.bed12') }
+                    }
+                } }
+            }
             assertAll(
                 { assert workflow.success },
                 { assert n_riboseq == 6 },
                 { assert orfs.count { it.endsWith('_candidate_orfs.tsv') } == 1 },
                 { assert orfs.count { it.endsWith('_translating_ORFs.tsv') } == n_riboseq },
                 { assert qc.count { it.endsWith('_bam_summary.txt') } == n_riboseq },
-                { assert versions =~ /RIBOTRICER_DETECTORFS:\s*\n\s+ribotricer:\s*\S+/ },
-                { assert versions =~ /RIBOTRICER_PREPAREORFS:\s*\n\s+ribotricer:\s*\S+/ },
+                { assert versions =~ /RIBOTRICER_DETECTORFS:[ \t]*\n[ \t]+ribotricer:[ \t]*\d+\.\d+/ },
+                { assert versions =~ /RIBOTRICER_PREPAREORFS:[ \t]*\n[ \t]+ribotricer:[ \t]*\d+\.\d+/ },
+                { assert nf_log.exists() },
+                // Catches a wrong-sized DETECTORFS input where Nextflow only warns.
                 { assert !log_text.contains('Input tuple does not match tuple declaration') },
                 { assert normalised.count { it.endsWith('.ribotricer.normalised.tsv') } == n_riboseq },
                 { assert merged_beds.size() == n_riboseq },
