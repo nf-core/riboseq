@@ -641,7 +641,7 @@ The novel GTF is classified against the full reference with [gffcompare](https:/
 
 Stranded users (stranded RNA-seq and stranded Ribo-seq libraries) can extend the filter to `--gffcompare_class_codes "u,x"` to recover translated antisense transcripts (class `x` = antisense overlap with a known locus). The default remains `u`-only because antisense classification is unreliable for non-stranded or partially-stranded protocols.
 
-With `j`, new isoforms of known genes enter the hybrid annotation, and their ORFs can come out `novel_u` (RiboCode, ribotricer) or with the backbone's class (Ribo-TISH, which classifies against the backbone); use `orf_class_genomic` in the [ORF catalogue](output.md#genomic-orf-class) to see which of them are known proteins.
+With `j`, new isoforms of known genes enter the hybrid annotation, and their ORFs can come out `novel_u` (RiboCode, ribotricer, and often Ribo-TISH) or, for Ribo-TISH, which classifies against the backbone, with the backbone's class; use `orf_class_genomic` in the [ORF catalogue](output.md#genomic-orf-class) to see which of them are known proteins.
 
 ### Optional rRNA / repeat blacklist
 
