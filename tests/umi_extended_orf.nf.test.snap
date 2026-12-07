@@ -35,10 +35,12 @@
                     "pyyaml": "6.0.2"
                 },
                 "CUSTOM_ORFMERGE": {
-                    "python": "3.12.11"
+                    "python": "3.12.11",
+                    "pyyaml": "6.0.2"
                 },
                 "CUSTOM_ORFNORMALISE": {
-                    "python": "3.12.11"
+                    "python": "3.12.11",
+                    "pyyaml": "6.0.2"
                 },
                 "CUSTOM_TX2GENE": {
                     "python": "3.10.4"
@@ -1653,17 +1655,17 @@
                 "cohort.catalogue.consensus.orf_to_gene.tsv:md5,453474ab0d70cebf8056777ecb24c998",
                 "cohort.catalogue.consensus.tsv:md5,470d706f8815c22326529786b480f411",
                 "SRX11780885.ribotish.normalised.bed12:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "SRX11780885.ribotish.normalised.tsv:md5,513e9791af2dc810660b6eba030226e0",
+                "SRX11780885.ribotish.normalised.tsv:md5,150c5ede58c1dd7216b7a685c9b52644",
                 "SRX11780886.ribotish.normalised.bed12:md5,f3d79b0905fb064eacea7a4c786e6a9e",
-                "SRX11780886.ribotish.normalised.tsv:md5,3cd08316219936e28713ac6012ca9e87",
+                "SRX11780886.ribotish.normalised.tsv:md5,ae2a56e02c8cd8691d7527f9d70a0736",
                 "SRX11780887.ribotish.normalised.bed12:md5,71f7540a0b7b72ad0fba6d0efb600df4",
-                "SRX11780887.ribotish.normalised.tsv:md5,8ddadc12fec9c0115c28ce45ea8861d6",
+                "SRX11780887.ribotish.normalised.tsv:md5,dc5d28966baed88073e09a4f71dbcff1",
                 "SRX11780888.ribotish.normalised.bed12:md5,0cbae09fb77c8221e78a3090106b5e17",
-                "SRX11780888.ribotish.normalised.tsv:md5,e7f507c9b5dacbce14f03f102c223697",
+                "SRX11780888.ribotish.normalised.tsv:md5,795d09c4cccf35e86a012663608517ef",
                 "SRX11780889.ribotish.normalised.bed12:md5,614fe652a2ee788b594e05330f86ddf5",
-                "SRX11780889.ribotish.normalised.tsv:md5,5cef3eab12f60aa66ff9df9851885c4e",
+                "SRX11780889.ribotish.normalised.tsv:md5,bd3eacb30582af0950dbe85f90654c56",
                 "SRX11780890.ribotish.normalised.bed12:md5,220eaac88be55768233c637f3e3cbe79",
-                "SRX11780890.ribotish.normalised.tsv:md5,86e1bb9b1423a931c93ac74d42003d9d",
+                "SRX11780890.ribotish.normalised.tsv:md5,8bd03aaf85351b5bd6876fb801d5a370",
                 "SRX11780885_all.txt:md5,5b20c196f6f55f78bc4984d00c602892",
                 "SRX11780885_pred.txt:md5,5b20c196f6f55f78bc4984d00c602892",
                 "SRX11780886_all.txt:md5,aef11a9444b5a51ddd850b5b201a1ec8",
