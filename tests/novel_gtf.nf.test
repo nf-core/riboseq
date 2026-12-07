@@ -57,6 +57,7 @@ nextflow_pipeline {
                 { assert jRows.any { row -> row.orf_class == 'novel_u' && row.orf_class_genomic in ['canonical_cds', 'cds_variant'] } },
                 { assert refRows },
                 { assert refRows.every { row -> row.gffcompare_class_code == '' } },
+                { assert refRows.every { row -> row.orf_class_genomic } },
                 { assert catalogue.any { row -> 'j' in row.gffcompare_class_code.tokenize(',') } },
                 { assert snapshot(
                     // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions

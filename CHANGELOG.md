@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Changed`
 
 - [#105](https://github.com/nf-core/riboseq/pull/105) - Run SortMeRNA with `--no-best` so each read stops at its first rRNA alignment instead of searching for the best one ([@JackCurragh](https://github.com/JackCurragh))
+- [#130](https://github.com/nf-core/riboseq/issues/130) - **Breaking:** riboWaltz QC plots and tables are published to `riboseq_qc/ribowaltz/` instead of `psites/ribowaltz/ribowaltz_qc/` ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#240](https://github.com/nf-core/riboseq/pull/240) - Bump pipeline version to 2.1.0dev ([@pinin4fjords](https://github.com/pinin4fjords))
 - [#247](https://github.com/nf-core/riboseq/pull/247) - Template update for nf-core/tools v4.2.2 ([@nf-core-bot](https://github.com/nf-core-bot), [@FelixKrueger](https://github.com/FelixKrueger))
 - [#250](https://github.com/nf-core/riboseq/pull/250) - Update the ORF catalogue, Rp-Bp and gffcompare components to their latest nf-core/modules versions, bringing MMseqs2 20.ae60e and publishing Rp-Bp's ORF labels under `--save_reference` ([@FelixKrueger](https://github.com/FelixKrueger))
@@ -21,12 +22,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#253](https://github.com/nf-core/riboseq/pull/253) - Give Trim Galore! 4 GB of memory, as in nf-core/rnaseq ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#254](https://github.com/nf-core/riboseq/pull/254) - Let Trim Galore! write the raw FastQC reports itself on 12 cpus, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#255](https://github.com/nf-core/riboseq/pull/255) - Count paired-end samples, not samplesheet rows, in the `bowtie2_two_pass` warning, and say why they get one pass ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#261](https://github.com/nf-core/riboseq/pull/261) - Request 8 GB and 2 cpus for FastQC tasks instead of process_low's 12 GB ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#262](https://github.com/nf-core/riboseq/pull/262) - Update Ribotricer to 1.6.0 ([nf-core/modules#14415](https://github.com/nf-core/modules/pull/14415)), whose `--meta-min-reads` can be set through `--extra_ribotricer_detectorfs_args` ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 
 - [#256](https://github.com/nf-core/riboseq/pull/256) - Classify Rp-Bp ORFs from Rp-Bp's own ORF labels instead of treating every Rp-Bp ORF as a canonical CDS ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#258](https://github.com/nf-core/riboseq/pull/258) - Stop nf-test runs warning that `--modules_testdata_base_path` is an invalid parameter ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#260](https://github.com/nf-core/riboseq/pull/260) - Publish FastQC reports for fastp-trimmed reads to `preprocessing/fastp/fastqc/`, as documented ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Dependencies`
 

@@ -38,6 +38,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
     - [Ribo-TISH quality](#ribo-tish-quality)
     - [Ribotricer detect-orfs QC outputs](#ribotricer-detect-orfs-qc-outputs)
     - [RiboCode metaplots](#ribocode-metaplots)
+    - [riboWaltz QC](#ribowaltz-qc)
   - [Novel transcript discovery (StringTie / hybrid GTF)](#novel-transcript-discovery-stringtie--hybrid-gtf)
   - [Hybrid STAR alignment](#hybrid-star-alignment)
   - [ORF predictions](#orf-predictions)
@@ -387,8 +388,27 @@ If this step fails with `ERROR: metaplots created config file with no data`, it 
 --extra_ribocode_metaplots_args '-pv1 0.05 -pv2 0.05 -f0_percent 0.5'
 ```
 
-Check the metaplots PDF output to verify that your data shows reasonable periodicity before relaxing thresholds further. The riboWaltz QC plots (frame distribution and metaprofiles) can also help you assess data quality.
+Check the metaplots PDF output to verify that your data shows reasonable periodicity before relaxing thresholds further. The [riboWaltz QC](#ribowaltz-qc) plots (frame distribution and metaprofiles) can also help you assess data quality.
 :::
+
+### riboWaltz QC
+
+Produced unless `--skip_ribowaltz` is set.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `riboseq_qc/ribowaltz/`
+  - `*.length_distribution.pdf`: Distribution of read lengths per sample
+  - `*.ends_heatmap.pdf`: Meta-heatmaps of read extremities around start and stop codons for each read length
+  - `*.length_bins_for_psite.pdf`: Distribution of read lengths used to derive P-site offsets per sample
+  - `*.psite_region.pdf`: P-site region distribution per sample
+  - `*.metaprofile_psite.pdf`: P-site metaprofiles around start and stop codons per sample
+  - `*.frames.pdf`: P-site frame distribution per sample
+  - `*.frames_stratified.pdf`: P-site frame distribution for each read length per sample
+  - `*.codon_usage.pdf`: Codon usage index per sample
+  - `*.tsv`: The data behind each plot, one TSV per PDF, which feed the riboWaltz section of the MultiQC report
+  </details>
 
 ## Novel transcript discovery (StringTie / hybrid GTF)
 
@@ -552,7 +572,7 @@ Produced only when `--extended_orf_analysis true` is set and at least one ORF ca
 
 #### Genomic ORF class
 
-`orf_class_genomic` places each ORF against the reference annotation (the `--gtf` transcripts, not the novel ones), strand- and frame-aware and independently of the caller and of the transcript the ORF was called on. `gffcompare_class_code` is the gffcompare class code of the novel transcript the ORF was called on, empty for ORFs on reference transcripts. Together they show when a `novel_u` ORF is a known protein: with `--gffcompare_class_codes` including `j`, an ORF on a new isoform of a known gene comes out `novel_u`, while `orf_class_genomic` reads `canonical_cds` or `cds_variant`.
+`orf_class_genomic` places each ORF against the reference annotation (the annotated transcripts: `--gtf`, plus any `--canonical_gtf` transcript it lacks; not the novel ones), strand- and frame-aware and independently of the caller and of the transcript the ORF was called on. `gffcompare_class_code` is the gffcompare class code of the novel transcript the ORF was called on, empty for ORFs on reference transcripts. Together they show when a `novel_u` ORF is a known protein: with `--gffcompare_class_codes` including `j`, an ORF on a new isoform of a known gene can come out `novel_u` while `orf_class_genomic` reads `canonical_cds` or `cds_variant`.
 
 | `orf_class_genomic` | Against a same-strand reference transcript                                              |
 | ------------------- | --------------------------------------------------------------------------------------- |
@@ -573,11 +593,21 @@ The most specific class over all reference transcripts wins, in table order. Poi
 - `canonical_cds` is stricter than in `orf_class`, which also holds extended and truncated calls (here `cds_variant`); `other` differs between the two columns too.
 - A catalogue row reports its representative's class, so a gene's main ORF can read `cds_variant` when the representative is an extended call.
 - `cds_inframe` has no minimum overlap: a short in-frame overlap qualifies.
-- CDSs on `nonsense_mediated_decay` and `non_stop_decay` transcripts do not count as coding, so an annotated call on such an isoform usually reads `cds_inframe` or `cds_variant`; add `--noncoding-biotypes ''` to the normaliser's `ext.args` to count them.
-- A catalogue row's `gffcompare_class_code` lists the codes of every merged member; the small-ORF collapse folds members across loci, so a code can come from any of them.
-- Both columns are empty for an ORF on a chromosome the GTF does not cover, or whose exon blocks the normaliser could not recover.
+- On a transcript tagged `cds_start_NF` or `cds_end_NF`, the upstream (`uORF`, `uoORF`) or downstream (`dORF`, `doORF`) classes respectively are not assigned against that transcript (the ORF reads `other` there); on a `cds_end_NF` transcript, `canonical_cds` and `cds_variant` need an exact stop match.
+- CDSs on `nonsense_mediated_decay` and `non_stop_decay` transcripts do not count as coding, so an annotated call on such an isoform usually reads `cds_inframe` or `cds_variant`. To count them, pass a custom config with `-c` that keeps the pipeline's `--smorf-max-aa`:
 
-Host `gene_id` and `transcript_id` are resolved, and transcript-coordinate calls lifted to the genome, against the union of the full multi-isoform annotation (`--gtf`) and the filtered novel transcripts. The callers do not all receive the same annotation (PRICE takes the full multi-isoform reference, the genome-BAM callers the canonical backbone), so only that union covers every transcript an ORF can be reported on. It is also the reference the ORF-level DTE RNA denominator is quantified against, so catalogue gene ids join directly against that matrix.
+  ```groovy
+  process {
+      withName: '.*:ORFTABLE_FASTA_GTF_BUILDORFCATALOGUE:CUSTOM_ORFNORMALISE' {
+          ext.args = { "--smorf-max-aa ${params.smorf_max_aa} --noncoding-biotypes ''" }
+      }
+  }
+  ```
+
+- A catalogue row's `gffcompare_class_code` lists the codes of every merged member; the small-ORF collapse folds members across loci, so a code can come from any of them.
+- Both columns are empty for an ORF on a chromosome the GTF does not cover, or whose exon blocks the normaliser could not recover, or that has no strand.
+
+Host `gene_id` and `transcript_id` are resolved, and transcript-coordinate calls lifted to the genome, against the union of the full multi-isoform annotation (`--gtf`, plus any `--canonical_gtf` transcript it lacks) and the filtered novel transcripts. The callers do not all receive the same annotation (PRICE takes the full multi-isoform reference, the genome-BAM callers the canonical backbone), so only that union covers every transcript an ORF can be reported on. It is also the reference the ORF-level DTE RNA denominator is quantified against, so catalogue gene ids join directly against that matrix.
 
 ### Per-ORF P-site quantification
 
@@ -613,17 +643,10 @@ P-sites are identified by passing transcriptome-level alignment BAM files to rib
   - `*nt_coverage_psite.tsv`: TSV file with CDS P-site in-frame counts for each transcript, excluding P-sites within defined distances to start and stop codons (defined by passing `--exclude_start` and `--exclude_stop` with the number of nucleotides)
 - `psites/ribowaltz/offset_plot/<SAMPLE>/`
   - `*.pdf`: P-site offset plots for each read length
-- `psites/ribowaltz/ribowaltz_qc/`
-  - `*.length_distribution.pdf`: Distribution of read lengths per sample
-  - `*.ends_heatmap.pdf`: Meta-heatmaps of read extremities around start and stop codons for each read length
-  - `*.length_bins_for_psite.pdf`: Distribution of read lengths used to derive P-site offsets per sample
-  - `*.psite_region.pdf`: P-site region distribution per sample
-  - `*.metaprofile_psite.pdf`: P-site metaprofiles around start and stop codons per sample
-  - `*.frames.pdf`: P-site frame distribution per sample
-  - `*.frames_stratified.pdf`: P-site frame distribution for each read length per sample
-  - `*.codon_usage.pdf`: Codon usage index per sample
 
   </details>
+
+riboWaltz's QC plots and their data are published to `riboseq_qc/ribowaltz/` (see [riboWaltz QC](#ribowaltz-qc)).
 
 ### plastid
 
