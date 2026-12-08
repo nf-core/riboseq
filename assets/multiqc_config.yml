@@ -34,7 +34,6 @@ table_sample_merge:
 run_modules:
   - custom_content
   - fastqc
-  - cutadapt
   - trim_galore
   - fastp
   - seqkit
@@ -74,7 +73,6 @@ module_order:
       info: "This section of the report shows FastQC results before adapter trimming."
       path_filters:
         - "*_raw*fastqc.zip"
-  - cutadapt
   - trim_galore
   - fastp
   - seqkit:
@@ -175,9 +173,6 @@ sample_names_replace:
 #  - Don't add anything that is the same as the MultiQC default
 # See https://multiqc.info/docs/#optimise-file-search-patterns for details
 sp:
-  cutadapt:
-    fn: "*trimming_report.txt"
-
   fastp:
     fn: "*.fastp.json"
 

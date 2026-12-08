@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#254](https://github.com/nf-core/riboseq/pull/254) - Let Trim Galore! write the raw FastQC reports itself on 12 cpus, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#255](https://github.com/nf-core/riboseq/pull/255) - Count paired-end samples, not samplesheet rows, in the `bowtie2_two_pass` warning, and say why they get one pass ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#261](https://github.com/nf-core/riboseq/pull/261) - Request 8 GB and 2 cpus for FastQC tasks instead of process_low's 12 GB ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#263](https://github.com/nf-core/riboseq/pull/263) - Infer strandedness from Salmon's `strand_mapping_bias` by updating `fastq_qc_trim_filter_setstrandedness` ([nf-core/modules#12979](https://github.com/nf-core/modules/pull/12979)) ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 
