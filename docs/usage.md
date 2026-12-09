@@ -410,6 +410,8 @@ By default the pipeline calls ORFs with two tools, Ribo-TISH `predict` and RiboC
 
 Ribotricer is available as a third caller but is off by default. Enable it with `--run_ribotricer true` for broader recall, after which an ORF is agreed on a majority vote (2 of 3). It is opt-in because its ORF-score column is unstable across biological replicates even though its binary call set is reproducible. When enabled, its binary calls count toward agreement but its score is excluded from cross-caller rank aggregation, and the pipeline warns at runtime.
 
+Ribotricer stops with `no periodic read length found` when no read length has at least 100,000 reads or none of them is periodic enough; the failed task's `*_bam_summary.txt` lists the reads per length. For low-depth samples, lower the read threshold with `--extra_ribotricer_detectorfs_args '--meta-min-reads 10000'`. If a sample with enough reads still fails, its reads are not periodic enough, which the failed task's `*_metagene_plots.pdf` shows. A swapped `strandedness` (forward vs reverse) need not stop Ribotricer and can leave it with no ORFs, so check it if Ribotricer calls nothing for a sample.
+
 ### Rp-Bp (opt-in, overnight)
 
 [Rp-Bp](https://github.com/dieterich-lab/rp-bp) (Malone et al., 2017) is a Bayesian-strict ORF caller that complements RiboCode's permissive canonical-CDS calls. It is the recommended second caller when statistical rigour matters more than turnaround time. Activate with `--run_rpbp true`.

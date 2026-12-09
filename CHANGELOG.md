@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#254](https://github.com/nf-core/riboseq/pull/254) - Let Trim Galore! write the raw FastQC reports itself on 12 cpus, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#255](https://github.com/nf-core/riboseq/pull/255) - Count paired-end samples, not samplesheet rows, in the `bowtie2_two_pass` warning, and say why they get one pass ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#261](https://github.com/nf-core/riboseq/pull/261) - Request 8 GB and 2 cpus for FastQC tasks instead of process_low's 12 GB ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#262](https://github.com/nf-core/riboseq/pull/262) - Update Ribotricer to 1.6.0 ([nf-core/modules#14415](https://github.com/nf-core/modules/pull/14415)), whose `--meta-min-reads` can be set through `--extra_ribotricer_detectorfs_args` ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 
@@ -37,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | ------------- | ----------- | ----------- |
 | `FastQC`      | 0.12.1      | 0.13.0      |
 | `MMseqs2`     | 18.8cc5c    | 20.ae60e    |
+| `Ribotricer`  | 1.3.3       | 1.6.0       |
 | `Trim Galore` | 2.3.0       | 2.7.0       |
 
 ### `Deprecated`
