@@ -30,7 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#258](https://github.com/nf-core/riboseq/pull/258) - Stop nf-test runs warning that `--modules_testdata_base_path` is an invalid parameter ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#260](https://github.com/nf-core/riboseq/pull/260) - Publish FastQC reports for fastp-trimmed reads to `preprocessing/fastp/fastqc/`, as documented ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#263](https://github.com/nf-core/riboseq/pull/263) - Restore the Trim Galore! section in the MultiQC report, which MultiQC 1.35 reads only from Trim Galore!'s JSON report ([@FelixKrueger](https://github.com/FelixKrueger))
-- [#XXX](https://github.com/nf-core/riboseq/pull/XXX) - Apply a `--rrna_blacklist` BED with strandless rows to both strands for stranded libraries, where those rows removed nothing and a BED5 failed ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#269](https://github.com/nf-core/riboseq/pull/269) - Apply a `--rrna_blacklist` BED with strandless rows to both strands for stranded libraries, where those rows removed nothing and a BED5 failed ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Dependencies`
 
