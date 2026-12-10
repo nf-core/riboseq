@@ -20,10 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#250](https://github.com/nf-core/riboseq/pull/250) - Update the ORF catalogue, Rp-Bp and gffcompare components to their latest nf-core/modules versions, bringing MMseqs2 20.ae60e and publishing Rp-Bp's ORF labels under `--save_reference` ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#252](https://github.com/nf-core/riboseq/pull/252) - Warn when `bowtie2_two_pass` is used with paired-end samples, which get the single pass ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#253](https://github.com/nf-core/riboseq/pull/253) - Update trimgalore module to 2.7.0 ([nf-core/modules#13942](https://github.com/nf-core/modules/pull/13942)) ([@FelixKrueger](https://github.com/FelixKrueger))
-- [#253](https://github.com/nf-core/riboseq/pull/253) - Give Trim Galore! 4 GB of memory, as in nf-core/rnaseq ([@FelixKrueger](https://github.com/FelixKrueger))
-- [#254](https://github.com/nf-core/riboseq/pull/254) - Let Trim Galore! write the raw FastQC reports itself on 12 cpus, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#254](https://github.com/nf-core/riboseq/pull/254) - Let Trim Galore! write the raw FastQC reports itself, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#255](https://github.com/nf-core/riboseq/pull/255) - Count paired-end samples, not samplesheet rows, in the `bowtie2_two_pass` warning, and say why they get one pass ([@FelixKrueger](https://github.com/FelixKrueger))
-- [#261](https://github.com/nf-core/riboseq/pull/261) - Request 8 GB and 2 cpus for FastQC tasks instead of process_low's 12 GB ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#263](https://github.com/nf-core/riboseq/pull/263) - Infer strandedness from Salmon's `strand_mapping_bias` by updating `fastq_qc_trim_filter_setstrandedness` ([nf-core/modules#12979](https://github.com/nf-core/modules/pull/12979)) ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
