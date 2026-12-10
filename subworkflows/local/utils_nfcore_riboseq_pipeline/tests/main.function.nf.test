@@ -1,0 +1,250 @@
+nextflow_function {
+
+    name "Test Functions of UTILS_NFCORE_RIBOSEQ_PIPELINE"
+    script "../main.nf"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "utils_nfcore_riboseq_pipeline"
+    tag "subworkflows/utils_nfcore_riboseq_pipeline"
+
+    test("bedStrandCheck - BED3 is strandless") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed3.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: false] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - BED4 is strandless") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed4.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: false] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - BED5 is strandless") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed5.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: false] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - BED6 with + strand is stranded") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed6_plus.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: true] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - BED6 with - strand is stranded") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed6_minus.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: true] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - BED6 with one . row is strandless") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed6_dot.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: false] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - strand field with a trailing space is strandless") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed6_trailing_space.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: false] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - track, browser and comment lines are skipped") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed6_headers.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: true] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - empty BED has no rows") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/empty.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: false, stranded: false] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - comments-only BED has no rows") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/comments_only.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: false, stranded: false] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - gzipped BED6 is read") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed6_plus.bed.gz', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: true] }
+            )
+        }
+    }
+
+    test("bedStrandCheck - blank line between data rows is skipped") {
+
+        function "bedStrandCheck"
+
+        when {
+            function {
+                """
+                input[0] = file('${projectDir}/tests/data/blacklist_strand/bed6_blank_line.bed', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [has_rows: true, stranded: true] }
+            )
+        }
+    }
+}

@@ -1,0 +1,196 @@
+nextflow_workflow {
+
+    name "Test Subworkflow NOVEL_TRANSCRIPT_DISCOVERY"
+    script "../main.nf"
+    workflow "NOVEL_TRANSCRIPT_DISCOVERY"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "novel_transcript_discovery"
+    tag "subworkflows/novel_transcript_discovery"
+
+    test("W1 forward library, BED6 on the opposite strand keeps the transcript") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[2] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[3] = '${projectDir}/tests/data/blacklist_strand/novel.gtf'
+                input[4] = false
+                input[5] = 'u'
+                input[6] = '${projectDir}/tests/data/blacklist_strand/bed6_minus.bed'
+                input[7] = channel.value('forward')
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def novelTx = path(workflow.out.hybrid_gtf[0]).readLines()
+                .findAll { line -> !line.startsWith('#') && line.split('\t', -1)[2] == 'transcript' }
+                .collect { line -> (line =~ /transcript_id "([^"]+)"/)[0][1] }
+                .findAll { tid -> tid in ['T1', 'T2'] }
+                .sort()
+            // log.warn reaches nextflow.log, not the captured stdout
+            def logText = path("${outputDir}/../meta/nextflow.log").text
+            assertAll(
+                { assert novelTx == ['T1', 'T2'] },
+                { assert !logText.contains('has rows without a + or - strand') },
+                { assert !logText.contains('has no intervals') }
+            )
+        }
+    }
+
+    test("W2 forward library, BED6 on the same strand removes the transcript") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[2] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[3] = '${projectDir}/tests/data/blacklist_strand/novel.gtf'
+                input[4] = false
+                input[5] = 'u'
+                input[6] = '${projectDir}/tests/data/blacklist_strand/bed6_plus.bed'
+                input[7] = channel.value('forward')
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def novelTx = path(workflow.out.hybrid_gtf[0]).readLines()
+                .findAll { line -> !line.startsWith('#') && line.split('\t', -1)[2] == 'transcript' }
+                .collect { line -> (line =~ /transcript_id "([^"]+)"/)[0][1] }
+                .findAll { tid -> tid in ['T1', 'T2'] }
+                .sort()
+            // log.warn reaches nextflow.log, not the captured stdout
+            def logText = path("${outputDir}/../meta/nextflow.log").text
+            assertAll(
+                { assert novelTx == ['T2'] },
+                { assert !logText.contains('has rows without a + or - strand') },
+                { assert !logText.contains('has no intervals') }
+            )
+        }
+    }
+
+    test("W3 forward library, BED3 is applied to both strands") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[2] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[3] = '${projectDir}/tests/data/blacklist_strand/novel.gtf'
+                input[4] = false
+                input[5] = 'u'
+                input[6] = '${projectDir}/tests/data/blacklist_strand/bed3.bed'
+                input[7] = channel.value('forward')
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def novelTx = path(workflow.out.hybrid_gtf[0]).readLines()
+                .findAll { line -> !line.startsWith('#') && line.split('\t', -1)[2] == 'transcript' }
+                .collect { line -> (line =~ /transcript_id "([^"]+)"/)[0][1] }
+                .findAll { tid -> tid in ['T1', 'T2'] }
+                .sort()
+            // log.warn reaches nextflow.log, not the captured stdout
+            def logText = path("${outputDir}/../meta/nextflow.log").text
+            assertAll(
+                { assert novelTx == ['T2'] },
+                { assert logText.contains('has rows without a + or - strand') },
+                { assert !logText.contains('has no intervals') }
+            )
+        }
+    }
+
+    test("W4 unstranded library, BED6 on the opposite strand removes the transcript") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[2] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[3] = '${projectDir}/tests/data/blacklist_strand/novel.gtf'
+                input[4] = false
+                input[5] = 'u'
+                input[6] = '${projectDir}/tests/data/blacklist_strand/bed6_minus.bed'
+                input[7] = channel.value('unstranded')
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def novelTx = path(workflow.out.hybrid_gtf[0]).readLines()
+                .findAll { line -> !line.startsWith('#') && line.split('\t', -1)[2] == 'transcript' }
+                .collect { line -> (line =~ /transcript_id "([^"]+)"/)[0][1] }
+                .findAll { tid -> tid in ['T1', 'T2'] }
+                .sort()
+            // log.warn reaches nextflow.log, not the captured stdout
+            def logText = path("${outputDir}/../meta/nextflow.log").text
+            assertAll(
+                { assert novelTx == ['T2'] },
+                { assert !logText.contains('has rows without a + or - strand') },
+                { assert !logText.contains('has no intervals') }
+            )
+        }
+    }
+
+    test("W5 forward library, empty BED removes nothing") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[2] = channel.value(file('${projectDir}/tests/data/blacklist_strand/reference.gtf', checkIfExists: true))
+                input[3] = '${projectDir}/tests/data/blacklist_strand/novel.gtf'
+                input[4] = false
+                input[5] = 'u'
+                input[6] = '${projectDir}/tests/data/blacklist_strand/empty.bed'
+                input[7] = channel.value('forward')
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def novelTx = path(workflow.out.hybrid_gtf[0]).readLines()
+                .findAll { line -> !line.startsWith('#') && line.split('\t', -1)[2] == 'transcript' }
+                .collect { line -> (line =~ /transcript_id "([^"]+)"/)[0][1] }
+                .findAll { tid -> tid in ['T1', 'T2'] }
+                .sort()
+            // log.warn reaches nextflow.log, not the captured stdout
+            def logText = path("${outputDir}/../meta/nextflow.log").text
+            assertAll(
+                { assert novelTx == ['T1', 'T2'] },
+                { assert !logText.contains('has rows without a + or - strand') },
+                { assert logText.contains('has no intervals') }
+            )
+        }
+    }
+}

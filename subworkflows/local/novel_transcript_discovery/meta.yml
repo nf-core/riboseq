@@ -4,7 +4,7 @@ name: "novel_transcript_discovery"
 description: |
   Discover novel transcripts (StringTie on RNA-seq BAMs) or accept a
   user-supplied novel GTF, then classify against the full reference, drop
-  unwanted class codes, optionally subtract a strand-aware rRNA/repeat
+  unwanted class codes, optionally subtract an rRNA/repeat
   blacklist, and concatenate with the canonical backbone to produce a hybrid
   GTF for downstream alignment and ORF calling.
 keywords:
@@ -34,10 +34,10 @@ input:
   - gffcompare_class_codes:
       description: gffcompare class codes to retain (--gffcompare_class_codes)
   - rrna_blacklist:
-      description: Optional BED of rRNA/repeat regions to subtract from the novel set
-      pattern: "*.bed"
+      description: Optional BED of rRNA/repeat regions to subtract from the novel set; on stranded libraries, subtracted on the transcript's strand only when every row has a + or - strand, otherwise on both strands
+      pattern: "*.{bed,bed.gz}"
   - ch_strandedness:
-      description: Library strandedness (forward/reverse/unstranded) for strand-aware blacklist filtering
+      description: Library strandedness (forward/reverse/unstranded); stranded libraries subtract a fully stranded blacklist on the transcript's strand only
 output:
   - hybrid_gtf:
       description: Canonical + filtered novel transcripts (no meta)
