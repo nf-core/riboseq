@@ -24,12 +24,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#254](https://github.com/nf-core/riboseq/pull/254) - Let Trim Galore! write the raw FastQC reports itself on 12 cpus, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#255](https://github.com/nf-core/riboseq/pull/255) - Count paired-end samples, not samplesheet rows, in the `bowtie2_two_pass` warning, and say why they get one pass ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#261](https://github.com/nf-core/riboseq/pull/261) - Request 8 GB and 2 cpus for FastQC tasks instead of process_low's 12 GB ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#263](https://github.com/nf-core/riboseq/pull/263) - Infer strandedness from Salmon's `strand_mapping_bias` by updating `fastq_qc_trim_filter_setstrandedness` ([nf-core/modules#12979](https://github.com/nf-core/modules/pull/12979)) ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 
 - [#256](https://github.com/nf-core/riboseq/pull/256) - Classify Rp-Bp ORFs from Rp-Bp's own ORF labels instead of treating every Rp-Bp ORF as a canonical CDS ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#258](https://github.com/nf-core/riboseq/pull/258) - Stop nf-test runs warning that `--modules_testdata_base_path` is an invalid parameter ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#260](https://github.com/nf-core/riboseq/pull/260) - Publish FastQC reports for fastp-trimmed reads to `preprocessing/fastp/fastqc/`, as documented ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#263](https://github.com/nf-core/riboseq/pull/263) - Restore the Trim Galore! section in the MultiQC report, which MultiQC 1.35 reads only from Trim Galore!'s JSON report ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Dependencies`
 
