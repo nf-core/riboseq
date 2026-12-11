@@ -1,0 +1,4 @@
+chrT	test	gene	1001	2000	.	+	.	gene_id "GA";
+chrT	test	transcript	1001	2000	.	+	.	gene_id "GA"; transcript_id "RA";
+chrT	test	exon	1001	1200	.	+	.	gene_id "GA"; transcript_id "RA";
+chrT	test	exon	1801	2000	.	+	.	gene_id "GA"; transcript_id "RA";

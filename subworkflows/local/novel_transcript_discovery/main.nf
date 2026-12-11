@@ -13,6 +13,7 @@
 
 include { BAM_STRINGTIE_MERGE        } from '../../nf-core/bam_stringtie_merge'
 include { GTF_HYBRIDMERGE_GFFCOMPARE } from '../../nf-core/gtf_hybridmerge_gffcompare'
+include { bedStrandCheck             } from '../utils_nfcore_riboseq_pipeline'
 
 workflow NOVEL_TRANSCRIPT_DISCOVERY {
 
@@ -27,6 +28,22 @@ workflow NOVEL_TRANSCRIPT_DISCOVERY {
     ch_strandedness        // channel: string                      - library strandedness for strand-aware blacklist filter
 
     main:
+
+    // conf/modules.config uses blacklist_stranded to choose `-v -s` or `-v`
+    def blacklist_file = rrna_blacklist ? file(rrna_blacklist, checkIfExists: true) : null
+    def bed_check      = blacklist_file ? bedStrandCheck(blacklist_file) : null
+    def blacklist_meta = bed_check ? [blacklist_stranded: bed_check.stranded] : [:]
+
+    if (bed_check && !bed_check.has_rows) {
+        log.warn "--rrna_blacklist ${blacklist_file.name} has no intervals; nothing is removed."
+    }
+    if (bed_check && bed_check.has_rows && !bed_check.stranded) {
+        ch_strandedness.subscribe { strand ->
+            if (strand != 'unstranded') {
+                log.warn "--rrna_blacklist ${blacklist_file.name} has rows without a + or - strand; it is applied to both strands."
+            }
+        }
+    }
 
     ch_novel_pre_filter = channel.empty()
 
@@ -47,9 +64,11 @@ workflow NOVEL_TRANSCRIPT_DISCOVERY {
             .map { _meta, gtf, strand -> [ [id: 'stringtie_merge', strandedness: strand], gtf ] }
     }
 
+    ch_novel_pre_filter = ch_novel_pre_filter.map { meta, gtf -> [ meta + blacklist_meta, gtf ] }
+
     //
     // Classify novel transcripts against the full reference GTF, drop class
-    // codes not in --gffcompare_class_codes, optionally subtract a strand-aware
+    // codes not in --gffcompare_class_codes, optionally subtract an rRNA/repeat
     // blacklist, then concatenate with the canonical backbone (synthesising
     // parent gene rows for any novel transcripts whose gene_id isn't already
     // in the backbone). One subworkflow call covers gffcompare + gawk filter +

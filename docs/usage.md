@@ -645,7 +645,7 @@ With `j`, new isoforms of known genes enter the hybrid annotation, and their ORF
 
 ### Optional rRNA / repeat blacklist
 
-Supply `--rrna_blacklist path/to/blacklist.bed` to drop novel transcripts overlapping known rRNA or repeat regions on the same strand (`bedtools intersect -v -s`). UCSC publishes ready-made blacklists for hg38 and mm10; for other organisms you must construct one yourself (or omit the parameter to skip the step silently).
+Supply `--rrna_blacklist path/to/blacklist.bed` to drop novel transcripts overlapping known rRNA or repeat regions. For stranded libraries, a BED whose rows all carry a `+` or `-` strand is subtracted on the transcript's strand only (`bedtools intersect -v -s`). If any row lacks a `+` or `-` strand, the BED is applied to both strands (`bedtools intersect -v`) and the run logs a warning. Unstranded libraries always use `bedtools intersect -v`. UCSC publishes ready-made blacklists for hg38 and mm10; for other organisms you must construct one yourself (or omit the parameter to skip the step silently).
 
 ### Knobs
 
@@ -654,7 +654,7 @@ Supply `--rrna_blacklist path/to/blacklist.bed` to drop novel transcripts overla
 - `--extra_stringtie_args` - extra args passed to per-sample StringTie.
 - `--extra_stringtie_merge_args` - extra args passed to `stringtie --merge` (e.g. `'-T 1 -f 0.1'` for stricter TPM and isoform-fraction cutoffs); see the [StringTie manual](https://ccb.jhu.edu/software/stringtie/index.shtml?t=manual) for the full set of merge flags.
 - `--gffcompare_class_codes` - comma-separated gffcompare class codes to retain (default `u`).
-- `--rrna_blacklist` - optional BED of rRNA / repeat regions to exclude.
+- `--rrna_blacklist` - optional BED of rRNA / repeat regions to exclude; strand-aware on stranded libraries only when every row has a `+` or `-` strand.
 
 The hybrid GTF is exposed as a workflow channel (`hybrid_gtf` emit) and is wired into the genome-BAM ORF callers (Ribo-TISH `predict`, Ribotricer) when `--extended_orf_analysis true` is set; see [Extended ORF discovery](#extended-orf-discovery) below.
 
