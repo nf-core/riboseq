@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#249](https://github.com/nf-core/riboseq/pull/249) - Add `--ribo_removal_tool bowtie2_two_pass`, which also removes short rRNA fragments from single-end reads ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#257](https://github.com/nf-core/riboseq/pull/257) - Add `orf_class_genomic` and `gffcompare_class_code` to the ORF catalogue, placing each ORF against the reference annotation independently of the callers ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#266](https://github.com/nf-core/riboseq/pull/266) - Publish Trim Galore!'s JSON trimming report next to the text report in `preprocessing/trimgalore/` ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Changed`
 
@@ -19,17 +20,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#250](https://github.com/nf-core/riboseq/pull/250) - Update the ORF catalogue, Rp-Bp and gffcompare components to their latest nf-core/modules versions, bringing MMseqs2 20.ae60e and publishing Rp-Bp's ORF labels under `--save_reference` ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#252](https://github.com/nf-core/riboseq/pull/252) - Warn when `bowtie2_two_pass` is used with paired-end samples, which get the single pass ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#253](https://github.com/nf-core/riboseq/pull/253) - Update trimgalore module to 2.7.0 ([nf-core/modules#13942](https://github.com/nf-core/modules/pull/13942)) ([@FelixKrueger](https://github.com/FelixKrueger))
-- [#253](https://github.com/nf-core/riboseq/pull/253) - Give Trim Galore! 4 GB of memory, as in nf-core/rnaseq ([@FelixKrueger](https://github.com/FelixKrueger))
-- [#254](https://github.com/nf-core/riboseq/pull/254) - Let Trim Galore! write the raw FastQC reports itself on 12 cpus, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#254](https://github.com/nf-core/riboseq/pull/254) - Let Trim Galore! write the raw FastQC reports itself, keeping the separate FastQC process for `--skip_trimming` and UMI extraction ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#255](https://github.com/nf-core/riboseq/pull/255) - Count paired-end samples, not samplesheet rows, in the `bowtie2_two_pass` warning, and say why they get one pass ([@FelixKrueger](https://github.com/FelixKrueger))
-- [#261](https://github.com/nf-core/riboseq/pull/261) - Request 8 GB and 2 cpus for FastQC tasks instead of process_low's 12 GB ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#262](https://github.com/nf-core/riboseq/pull/262) - Update Ribotricer to 1.6.0 ([nf-core/modules#14415](https://github.com/nf-core/modules/pull/14415)), whose `--meta-min-reads` can be set through `--extra_ribotricer_detectorfs_args` ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#263](https://github.com/nf-core/riboseq/pull/263) - Infer strandedness from Salmon's `strand_mapping_bias` by updating `fastq_qc_trim_filter_setstrandedness` ([nf-core/modules#12979](https://github.com/nf-core/modules/pull/12979)) ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 
 - [#256](https://github.com/nf-core/riboseq/pull/256) - Classify Rp-Bp ORFs from Rp-Bp's own ORF labels instead of treating every Rp-Bp ORF as a canonical CDS ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#258](https://github.com/nf-core/riboseq/pull/258) - Stop nf-test runs warning that `--modules_testdata_base_path` is an invalid parameter ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#260](https://github.com/nf-core/riboseq/pull/260) - Publish FastQC reports for fastp-trimmed reads to `preprocessing/fastp/fastqc/`, as documented ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#263](https://github.com/nf-core/riboseq/pull/263) - Restore the Trim Galore! section in the MultiQC report, which MultiQC 1.35 reads only from Trim Galore!'s JSON report ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#269](https://github.com/nf-core/riboseq/pull/269) - Apply a `--rrna_blacklist` BED with strandless rows to both strands for stranded libraries, where those rows removed nothing and a BED5 failed ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Dependencies`
 

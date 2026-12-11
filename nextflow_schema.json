@@ -797,8 +797,8 @@
                     "exists": true,
                     "mimetype": "text/plain",
                     "pattern": "^\\S+\\.bed(\\.gz)?$",
-                    "description": "Optional BED file of rRNA/repeat regions to exclude from the novel-transcript GTF (strand-aware intersect).",
-                    "help_text": "When supplied, novel transcripts overlapping the blacklist on the same strand are removed via `bedtools intersect -v -s`. UCSC publishes ready-made blacklists for hg38 and mm10; for other organisms you must construct one yourself or omit this parameter (the step is skipped silently).",
+                    "description": "Optional BED file of rRNA/repeat regions to exclude from the novel-transcript GTF (strand-aware on stranded libraries when every row has a + or - strand).",
+                    "help_text": "When supplied, novel transcripts overlapping the blacklist are removed. Stranded libraries subtract a BED whose rows all carry a `+` or `-` strand on the transcript's strand only (`bedtools intersect -v -s`); a BED with any strandless row is applied to both strands (`bedtools intersect -v`) with a warning. Unstranded libraries always use `bedtools intersect -v`. UCSC publishes ready-made blacklists for hg38 and mm10; for other organisms you must construct one yourself or omit this parameter (the step is skipped silently).",
                     "fa_icon": "fas fa-ban"
                 },
                 "extended_orf_analysis": {

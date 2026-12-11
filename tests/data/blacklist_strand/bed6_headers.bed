@@ -1,0 +1,4 @@
+track name=blacklist
+#comment
+browser position chrT:1-100
+chrT	5050	5100	bl	0	+

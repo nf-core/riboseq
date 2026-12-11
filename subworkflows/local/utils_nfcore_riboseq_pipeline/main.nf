@@ -430,3 +430,22 @@ def checkMaxContigSize(fai_file) {
         }
     }
 }
+
+//
+// Whether a BED has data rows, and whether every one carries a + or - strand in column 6
+//
+def bedStrandCheck(bed_file) {
+    def stream = bed_file.name.endsWith('.gz') ? new java.util.zip.GZIPInputStream(bed_file.newInputStream()) : bed_file.newInputStream()
+    def seen = [rows: false]
+    def strandless_row = stream.withReader { reader ->
+        reader.iterator().find { line ->
+            if (!line.trim() || line.startsWith('#') || line.startsWith('track') || line.startsWith('browser')) {
+                return false
+            }
+            seen.rows = true
+            def fields = line.split('\t', -1)
+            return fields.size() < 6 || !(fields[5] in ['+', '-'])
+        }
+    }
+    return [has_rows: seen.rows, stranded: seen.rows && strandless_row == null]
+}

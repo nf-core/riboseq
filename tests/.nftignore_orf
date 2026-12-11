@@ -64,7 +64,7 @@ pipeline_info/*.{html,json,txt,yml}
 preprocessing/fastqc/*_fastqc.{html,zip}
 preprocessing/fq_lint/**/*.fq_lint.txt
 preprocessing/sortmerna/*.sortmerna.log
-preprocessing/trimgalore/*.fastq.gz_trimming_report.txt
+preprocessing/trimgalore/*.fastq.gz_trimming_report.{txt,json}
 preprocessing/trimgalore/fastqc/*_fastqc.{html,zip}
 preprocessing/umitools/*.umi_extract.log
 quantification/salmon/*/aux_info/ambig_info.tsv

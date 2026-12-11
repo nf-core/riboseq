@@ -1,0 +1,6 @@
+chrT	test	transcript	5001	6000	.	+	.	gene_id "NG1"; transcript_id "T1";
+chrT	test	exon	5001	5200	.	+	.	gene_id "NG1"; transcript_id "T1";
+chrT	test	exon	5801	6000	.	+	.	gene_id "NG1"; transcript_id "T1";
+chrT	test	transcript	9001	10000	.	+	.	gene_id "NG2"; transcript_id "T2";
+chrT	test	exon	9001	9200	.	+	.	gene_id "NG2"; transcript_id "T2";
+chrT	test	exon	9801	10000	.	+	.	gene_id "NG2"; transcript_id "T2";
