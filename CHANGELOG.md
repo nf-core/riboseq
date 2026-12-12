@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#260](https://github.com/nf-core/riboseq/pull/260) - Publish FastQC reports for fastp-trimmed reads to `preprocessing/fastp/fastqc/`, as documented ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#263](https://github.com/nf-core/riboseq/pull/263) - Restore the Trim Galore! section in the MultiQC report, which MultiQC 1.35 reads only from Trim Galore!'s JSON report ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#269](https://github.com/nf-core/riboseq/pull/269) - Apply a `--rrna_blacklist` BED with strandless rows to both strands for stranded libraries, where those rows removed nothing and a BED5 failed ([@FelixKrueger](https://github.com/FelixKrueger))
-- [#XXX](https://github.com/nf-core/riboseq/pull/XXX) - Remove a novel transcript whole when `--rrna_blacklist` overlaps one of its exons and keep it when only an intron overlaps, instead of leaving exons in the hybrid GTF without their transcript row ([nf-core/modules#14448](https://github.com/nf-core/modules/pull/14448)) ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#271](https://github.com/nf-core/riboseq/pull/271) - Remove a novel transcript whole when `--rrna_blacklist` overlaps one of its exons and keep it when only an intron overlaps, instead of leaving exons in the hybrid GTF without their transcript row ([nf-core/modules#14448](https://github.com/nf-core/modules/pull/14448)) ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Dependencies`
 
