@@ -645,7 +645,7 @@ With `j`, new isoforms of known genes enter the hybrid annotation, and their ORF
 
 ### Optional rRNA / repeat blacklist
 
-Supply `--rrna_blacklist path/to/blacklist.bed` to drop novel transcripts overlapping known rRNA or repeat regions. For stranded libraries, a BED whose rows all carry a `+` or `-` strand is subtracted on the transcript's strand only (`bedtools intersect -v -s`). If any row lacks a `+` or `-` strand, the BED is applied to both strands (`bedtools intersect -v`) and the run logs a warning. Unstranded libraries always use `bedtools intersect -v`. UCSC publishes ready-made blacklists for hg38 and mm10; for other organisms you must construct one yourself (or omit the parameter to skip the step silently).
+Supply `--rrna_blacklist path/to/blacklist.bed` to drop novel transcripts with an exon overlapping known rRNA or repeat regions; the whole transcript is removed, and an overlap confined to an intron keeps it. For stranded libraries, a BED whose rows all carry a `+` or `-` strand is subtracted on the transcript's strand only (`bedtools intersect -v -s`). If any row lacks a `+` or `-` strand, the BED is applied to both strands (`bedtools intersect -v`) and the run logs a warning. Unstranded libraries always use `bedtools intersect -v`. UCSC publishes ready-made blacklists for hg38 and mm10; for other organisms you must construct one yourself (or omit the parameter to skip the step silently).
 
 ### Knobs
 
