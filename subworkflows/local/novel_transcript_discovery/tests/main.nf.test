@@ -38,8 +38,10 @@ nextflow_workflow {
                 .sort()
             // log.warn reaches nextflow.log, not the captured stdout
             def logText = path("${outputDir}/../meta/nextflow.log").text
+            def t1Rows = path(workflow.out.hybrid_gtf[0]).readLines().findAll { line -> line.contains('transcript_id "T1"') }
             assertAll(
                 { assert novelTx == ['T1', 'T2'] },
+                { assert t1Rows.size() == 3, "T1 should keep its transcript row and both exons: ${t1Rows}" },
                 { assert !logText.contains('has rows without a + or - strand') },
                 { assert !logText.contains('has no intervals') }
             )
@@ -75,8 +77,10 @@ nextflow_workflow {
                 .sort()
             // log.warn reaches nextflow.log, not the captured stdout
             def logText = path("${outputDir}/../meta/nextflow.log").text
+            def t1Rows = path(workflow.out.hybrid_gtf[0]).readLines().findAll { line -> line.contains('transcript_id "T1"') }
             assertAll(
                 { assert novelTx == ['T2'] },
+                { assert !t1Rows, "T1 left rows in the hybrid GTF: ${t1Rows}" },
                 { assert !logText.contains('has rows without a + or - strand') },
                 { assert !logText.contains('has no intervals') }
             )
@@ -112,8 +116,10 @@ nextflow_workflow {
                 .sort()
             // log.warn reaches nextflow.log, not the captured stdout
             def logText = path("${outputDir}/../meta/nextflow.log").text
+            def t1Rows = path(workflow.out.hybrid_gtf[0]).readLines().findAll { line -> line.contains('transcript_id "T1"') }
             assertAll(
                 { assert novelTx == ['T2'] },
+                { assert !t1Rows, "T1 left rows in the hybrid GTF: ${t1Rows}" },
                 { assert logText.contains('has rows without a + or - strand') },
                 { assert !logText.contains('has no intervals') }
             )
@@ -149,8 +155,10 @@ nextflow_workflow {
                 .sort()
             // log.warn reaches nextflow.log, not the captured stdout
             def logText = path("${outputDir}/../meta/nextflow.log").text
+            def t1Rows = path(workflow.out.hybrid_gtf[0]).readLines().findAll { line -> line.contains('transcript_id "T1"') }
             assertAll(
                 { assert novelTx == ['T2'] },
+                { assert !t1Rows, "T1 left rows in the hybrid GTF: ${t1Rows}" },
                 { assert !logText.contains('has rows without a + or - strand') },
                 { assert !logText.contains('has no intervals') }
             )
@@ -186,8 +194,10 @@ nextflow_workflow {
                 .sort()
             // log.warn reaches nextflow.log, not the captured stdout
             def logText = path("${outputDir}/../meta/nextflow.log").text
+            def t1Rows = path(workflow.out.hybrid_gtf[0]).readLines().findAll { line -> line.contains('transcript_id "T1"') }
             assertAll(
                 { assert novelTx == ['T1', 'T2'] },
+                { assert t1Rows.size() == 3, "T1 should keep its transcript row and both exons: ${t1Rows}" },
                 { assert !logText.contains('has rows without a + or - strand') },
                 { assert logText.contains('has no intervals') }
             )

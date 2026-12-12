@@ -494,7 +494,7 @@
                     },
                     "gtf_hybridmerge_gffcompare": {
                         "branch": "master",
-                        "git_sha": "54445f4e15f24df85deb895cdd606ede8f4f39fd",
+                        "git_sha": "c3048964df91cc88484e4b84016667ca4cbd8694",
                         "installed_by": ["subworkflows"]
                     },
                     "orftable_fasta_gtf_buildorfcatalogue": {
