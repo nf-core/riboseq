@@ -222,12 +222,12 @@
                     },
                     "ribotricer/detectorfs": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "59f1a9631a16802c3a80aa0b9097cfac8a2c4ae6",
                         "installed_by": ["modules"]
                     },
                     "ribotricer/prepareorfs": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "59f1a9631a16802c3a80aa0b9097cfac8a2c4ae6",
                         "installed_by": ["modules"]
                     },
                     "ribowaltz": {

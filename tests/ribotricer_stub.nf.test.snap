@@ -1,0 +1,284 @@
+{
+    "-profile test -stub --extended_orf_analysis true --run_ribotricer true": {
+        "content": [
+            {
+                "AGAT_SPKEEPLONGESTISOFORM": {
+                    "agat": "1.6.1"
+                },
+                "ANOTA2SEQ_ANOTA2SEQRUN": {
+                    "bioconductor-anota2seq": "1.24.0",
+                    "r-base": "4.3.2"
+                },
+                "ANOTA2SEQ_ANOTA2SEQRUN_ORF": {
+                    "bioconductor-anota2seq": "1.24.0",
+                    "r-base": "4.3.2"
+                },
+                "BEDTOOLS_GENOMECOV": {
+                    "bedtools": "2.31.1"
+                },
+                "BEDTOOLS_GETFASTA": {
+                    "bedtools": "2.31.1"
+                },
+                "BUILD_FULL_HYBRID_GTF": {
+                    "gawk": "5.3.1"
+                },
+                "CUSTOM_BED12CODONPOSITIONS": {
+                    "pandas": "2.3.0",
+                    "python": "3.12.11"
+                },
+                "CUSTOM_GTFFILTER": {
+                    "python": "3.9.5"
+                },
+                "CUSTOM_ORFCOLLAPSE": {
+                    "python": "3.12.11",
+                    "pyyaml": "6.0.2"
+                },
+                "CUSTOM_ORFMERGE": {
+                    "python": "3.12.11",
+                    "pyyaml": "6.0.2"
+                },
+                "CUSTOM_ORFNORMALISE": {
+                    "python": "3.12.11",
+                    "pyyaml": "6.0.2"
+                },
+                "CUSTOM_TX2GENE": {
+                    "python": "3.10.4"
+                },
+                "DTE_COUNTS_PREP": {
+                    "pandas": "stub",
+                    "python": "3.12.11"
+                },
+                "FASTQC_FILTERED": {
+                    "fastqc": "0.13.0"
+                },
+                "FILTER_COUNTS_CANONICAL": {
+                    "gawk": "5.3.1"
+                },
+                "FQ_LINT": {
+                    "fq": "0.12.0"
+                },
+                "FQ_LINT_AFTER_RIBO_REMOVAL": {
+                    "fq": "0.12.0"
+                },
+                "FQ_LINT_AFTER_TRIMMING": {
+                    "fq": "0.12.0"
+                },
+                "GFFREAD_CANONICAL": {
+                    "gffread": "0.12.7"
+                },
+                "GTF_TO_INFRAME_PSITES": {
+                    "gawk": "5.3.1"
+                },
+                "GUNZIP_FASTA": {
+                    "gunzip": 1.13
+                },
+                "MAKE_TRANSCRIPTS_FASTA": {
+                    "rsem": "1.3.1",
+                    "star": "2.7.10a"
+                },
+                "MMSEQS_EASYCLUSTER": {
+                    "mmseqs": "20.ae60e"
+                },
+                "ORF_COUNT_MATRIX": {
+                    "python": "3.11.15"
+                },
+                "PLASTID_MAKE_WIGGLE": {
+                    "plastid": "0.6.1"
+                },
+                "PLASTID_METAGENE_GENERATE": {
+                    "plastid": "0.6.1"
+                },
+                "PLASTID_PSITE": {
+                    "plastid": "0.6.1"
+                },
+                "QUANTIFY_INFRAME_PSITE_PLASTID": {
+                    "bedtools": "2.31.1"
+                },
+                "REPLACE_RIBOSEQ_COUNTS_IN_MATRIX": {
+                    "gawk": "5.3.1"
+                },
+                "RIBOTISH_PREDICT_ALL": {
+                    "ribotish": "0.2.8"
+                },
+                "RIBOTISH_PREDICT_INDIVIDUAL": {
+                    "ribotish": "0.2.8"
+                },
+                "RIBOTISH_QUALITY_RIBOSEQ": {
+                    "ribotish": "0.2.7"
+                },
+                "RIBOTRICER_DETECTORFS": {
+                    "ribotricer": "1.6.0"
+                },
+                "RIBOTRICER_PREPAREORFS": {
+                    "ribotricer": "1.6.0"
+                },
+                "RIBOWALTZ": {
+                    "bioconductor-ribowaltz": 2.0
+                },
+                "SALMON_QUANT": {
+                    "salmon": "1.10.3"
+                },
+                "SAMTOOLS_FAIDX": {
+                    "samtools": "1.23.1"
+                },
+                "SAMTOOLS_FLAGSTAT": {
+                    "samtools": "1.23.1"
+                },
+                "SAMTOOLS_IDXSTATS": {
+                    "samtools": "1.23.1"
+                },
+                "SAMTOOLS_INDEX": {
+                    "samtools": "1.23.1"
+                },
+                "SAMTOOLS_SORT": {
+                    "samtools": "1.23.1"
+                },
+                "SAMTOOLS_STATS": {
+                    "samtools": "1.23.1"
+                },
+                "SAMTOOLS_VIEW_SPLIT_BY_STRAND": {
+                    "samtools": "1.23.1"
+                },
+                "SEQKIT_TRANSLATE": {
+                    "seqkit": "2.13.0"
+                },
+                "SE_GENE_UNIFIED": {
+                    "bioconductor-summarizedexperiment": "1.32.0"
+                },
+                "SE_TRANSCRIPT_UNIFIED": {
+                    "bioconductor-summarizedexperiment": "1.32.0"
+                },
+                "SORTMERNA": {
+                    "sortmerna": "4.3.7"
+                },
+                "SORTMERNA_INDEX": {
+                    "sortmerna": "4.3.7"
+                },
+                "STAR_ALIGN": {
+                    "gawk": "5.1.0",
+                    "samtools": 1.21,
+                    "star": "2.7.11b"
+                },
+                "STAR_GENOMEGENERATE": {
+                    "gawk": "5.1.0",
+                    "samtools": 1.21,
+                    "star": "2.7.11b"
+                },
+                "TRIMGALORE": {
+                    "trimgalore": "2.7.0"
+                },
+                "TXIMETA_TXIMPORT": {
+                    "bioconductor-tximeta": "1.20.1"
+                },
+                "UCSC_BEDGRAPHTOBIGWIG": {
+                    "ucsc": 482
+                },
+                "Workflow": {
+                    "nf-core/riboseq": "v2.1.0dev"
+                }
+            },
+            [
+                "orf_predictions/catalogue/cohort.catalogue.bed12",
+                "orf_predictions/catalogue/cohort.catalogue.fasta",
+                "orf_predictions/catalogue/cohort.catalogue.mqc.tsv",
+                "orf_predictions/catalogue/cohort.catalogue.orf_to_gene.tsv",
+                "orf_predictions/catalogue/cohort.catalogue.tsv",
+                "orf_predictions/catalogue/consensus",
+                "orf_predictions/catalogue/consensus/cohort.catalogue.consensus.bed12",
+                "orf_predictions/catalogue/consensus/cohort.catalogue.consensus.orf_to_gene.tsv",
+                "orf_predictions/catalogue/consensus/cohort.catalogue.consensus.tsv",
+                "orf_predictions/catalogue/normalised",
+                "orf_predictions/catalogue/normalised/SRX11780885.ribotish.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780885.ribotish.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780885.ribotricer.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780885.ribotricer.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780886.ribotish.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780886.ribotish.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780886.ribotricer.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780886.ribotricer.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780887.ribotish.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780887.ribotish.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780887.ribotricer.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780887.ribotricer.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780888.ribotish.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780888.ribotish.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780888.ribotricer.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780888.ribotricer.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780889.ribotish.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780889.ribotish.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780889.ribotricer.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780889.ribotricer.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780890.ribotish.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780890.ribotish.normalised.tsv",
+                "orf_predictions/catalogue/normalised/SRX11780890.ribotricer.normalised.bed12",
+                "orf_predictions/catalogue/normalised/SRX11780890.ribotricer.normalised.tsv",
+                "orf_predictions/ribotricer/SRX11780885_psite_offsets.txt",
+                "orf_predictions/ribotricer/SRX11780885_translating_ORFs.tsv",
+                "orf_predictions/ribotricer/SRX11780886_psite_offsets.txt",
+                "orf_predictions/ribotricer/SRX11780886_translating_ORFs.tsv",
+                "orf_predictions/ribotricer/SRX11780887_psite_offsets.txt",
+                "orf_predictions/ribotricer/SRX11780887_translating_ORFs.tsv",
+                "orf_predictions/ribotricer/SRX11780888_psite_offsets.txt",
+                "orf_predictions/ribotricer/SRX11780888_translating_ORFs.tsv",
+                "orf_predictions/ribotricer/SRX11780889_psite_offsets.txt",
+                "orf_predictions/ribotricer/SRX11780889_translating_ORFs.tsv",
+                "orf_predictions/ribotricer/SRX11780890_psite_offsets.txt",
+                "orf_predictions/ribotricer/SRX11780890_translating_ORFs.tsv",
+                "orf_predictions/ribotricer/reference_candidate_orfs.tsv",
+                "other/ribotricer/SRX11780885_neg.wig",
+                "other/ribotricer/SRX11780885_pos.wig",
+                "other/ribotricer/SRX11780886_neg.wig",
+                "other/ribotricer/SRX11780886_pos.wig",
+                "other/ribotricer/SRX11780887_neg.wig",
+                "other/ribotricer/SRX11780887_pos.wig",
+                "other/ribotricer/SRX11780888_neg.wig",
+                "other/ribotricer/SRX11780888_pos.wig",
+                "other/ribotricer/SRX11780889_neg.wig",
+                "other/ribotricer/SRX11780889_pos.wig",
+                "other/ribotricer/SRX11780890_neg.wig",
+                "other/ribotricer/SRX11780890_pos.wig",
+                "riboseq_qc/ribotricer/SRX11780885_bam_summary.txt",
+                "riboseq_qc/ribotricer/SRX11780885_metagene_plots.pdf",
+                "riboseq_qc/ribotricer/SRX11780885_metagene_profiles_3p.tsv",
+                "riboseq_qc/ribotricer/SRX11780885_metagene_profiles_5p.tsv",
+                "riboseq_qc/ribotricer/SRX11780885_protocol.txt",
+                "riboseq_qc/ribotricer/SRX11780885_read_length_dist.pdf",
+                "riboseq_qc/ribotricer/SRX11780886_bam_summary.txt",
+                "riboseq_qc/ribotricer/SRX11780886_metagene_plots.pdf",
+                "riboseq_qc/ribotricer/SRX11780886_metagene_profiles_3p.tsv",
+                "riboseq_qc/ribotricer/SRX11780886_metagene_profiles_5p.tsv",
+                "riboseq_qc/ribotricer/SRX11780886_protocol.txt",
+                "riboseq_qc/ribotricer/SRX11780886_read_length_dist.pdf",
+                "riboseq_qc/ribotricer/SRX11780887_bam_summary.txt",
+                "riboseq_qc/ribotricer/SRX11780887_metagene_plots.pdf",
+                "riboseq_qc/ribotricer/SRX11780887_metagene_profiles_3p.tsv",
+                "riboseq_qc/ribotricer/SRX11780887_metagene_profiles_5p.tsv",
+                "riboseq_qc/ribotricer/SRX11780887_protocol.txt",
+                "riboseq_qc/ribotricer/SRX11780887_read_length_dist.pdf",
+                "riboseq_qc/ribotricer/SRX11780888_bam_summary.txt",
+                "riboseq_qc/ribotricer/SRX11780888_metagene_plots.pdf",
+                "riboseq_qc/ribotricer/SRX11780888_metagene_profiles_3p.tsv",
+                "riboseq_qc/ribotricer/SRX11780888_metagene_profiles_5p.tsv",
+                "riboseq_qc/ribotricer/SRX11780888_protocol.txt",
+                "riboseq_qc/ribotricer/SRX11780888_read_length_dist.pdf",
+                "riboseq_qc/ribotricer/SRX11780889_bam_summary.txt",
+                "riboseq_qc/ribotricer/SRX11780889_metagene_plots.pdf",
+                "riboseq_qc/ribotricer/SRX11780889_metagene_profiles_3p.tsv",
+                "riboseq_qc/ribotricer/SRX11780889_metagene_profiles_5p.tsv",
+                "riboseq_qc/ribotricer/SRX11780889_protocol.txt",
+                "riboseq_qc/ribotricer/SRX11780889_read_length_dist.pdf",
+                "riboseq_qc/ribotricer/SRX11780890_bam_summary.txt",
+                "riboseq_qc/ribotricer/SRX11780890_metagene_plots.pdf",
+                "riboseq_qc/ribotricer/SRX11780890_metagene_profiles_3p.tsv",
+                "riboseq_qc/ribotricer/SRX11780890_metagene_profiles_5p.tsv",
+                "riboseq_qc/ribotricer/SRX11780890_protocol.txt",
+                "riboseq_qc/ribotricer/SRX11780890_read_length_dist.pdf"
+            ]
+        ],
+        "timestamp": "2026-12-11T12:15:20.425151",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}
