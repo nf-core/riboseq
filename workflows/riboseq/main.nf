@@ -20,6 +20,7 @@ include { COVERAGE_TRACKS                 } from '../../subworkflows/local/cover
 include { ORFTABLE_FASTA_GTF_BUILDORFCATALOGUE } from '../../subworkflows/nf-core/orftable_fasta_gtf_buildorfcatalogue/main'
 include { QUANTIFY_ORF_PSITE              } from '../../subworkflows/local/quantify_orf_psite'
 include { DTE_COUNTS_PREP          } from '../../modules/local/dte_counts_prep'
+include { ORF_TRANSCRIPT_WEIGHTS   } from '../../modules/local/orf_transcript_weights'
 include { DESEQ2_DELTATE as DESEQ2_DELTATE_ORF } from '../../modules/local/deseq2/deltate'
 include { ANOTA2SEQ_ANOTA2SEQRUN as ANOTA2SEQ_ANOTA2SEQRUN_ORF } from '../../modules/nf-core/anota2seq/anota2seqrun'
 include { DOTSEQ_DOTSEQ as DOTSEQ_DOTSEQ_ORF } from '../../modules/nf-core/dotseq/dotseq'
@@ -821,18 +822,36 @@ workflow RIBOSEQ {
                 )
 
                 ch_orf_dte_rna_counts = QUANTIFY_HYBRID_RNA.out.counts_gene_length_scaled
+                ch_orf_dte_rna_tx     = QUANTIFY_HYBRID_RNA.out.counts_transcript
+                ch_orf_dte_gtf        = ch_full_hybrid_gtf
             }
             else {
                 // DTE_COUNTS_PREP drops the Ribo-seq columns it carries.
                 ch_orf_dte_rna_counts = QUANTIFY_STAR_SALMON.out.counts_gene_length_scaled
+                ch_orf_dte_rna_tx     = QUANTIFY_STAR_SALMON.out.counts_transcript
+                ch_orf_dte_gtf        = ch_gtf
             }
 
-            DTE_COUNTS_PREP(
-                ch_orf_count_matrix
+            // The weighted denominator needs transcript counts and per-transcript ORF weights.
+            if (params.orf_te_rna_denominator == 'weighted') {
+                ORF_TRANSCRIPT_WEIGHTS(
+                    ORFTABLE_FASTA_GTF_BUILDORFCATALOGUE.out.catalogue_bed12
+                        .combine(ch_orf_dte_gtf)
+                )
+                ch_dte_counts_input = ch_orf_count_matrix
+                    .combine(ch_orf_dte_rna_tx.map { _meta, counts -> counts })
+                    .combine(ORFTABLE_FASTA_GTF_BUILDORFCATALOGUE.out.orf_to_gene_tsv.map { _meta, tsv -> tsv })
+                    .combine(ORF_TRANSCRIPT_WEIGHTS.out.weights.map { _meta, tsv -> tsv })
+                    .map { meta, ribo, rna, o2g, weights -> [ meta, ribo, rna, o2g, weights ] }
+            }
+            else {
+                ch_dte_counts_input = ch_orf_count_matrix
                     .combine(ch_orf_dte_rna_counts.map { _meta, counts -> counts })
                     .combine(ORFTABLE_FASTA_GTF_BUILDORFCATALOGUE.out.orf_to_gene_tsv.map { _meta, tsv -> tsv })
-                    .map { meta, ribo, rna, o2g -> [ meta, ribo, rna, o2g ] }
-            )
+                    .map { meta, ribo, rna, o2g -> [ meta, ribo, rna, o2g, [] ] }
+            }
+
+            DTE_COUNTS_PREP(ch_dte_counts_input)
 
             ch_orf_samplesheet_matrix = DTE_COUNTS_PREP.out.counts
                 .combine(ch_samplesheet)

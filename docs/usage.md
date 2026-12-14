@@ -484,9 +484,19 @@ Without one there are no novel genes, so the primary Salmon matrix (`<outdir>/qu
 
 Two caveats apply:
 
-- **Row independence.** Multiple ORFs from the same gene share a single gene-level RNA-seq denominator row (sibling ORFs sit on the same mRNA, so there is no separately measurable per-ORF RNA level). After the join, those rows are perfectly correlated, and both anota2seq's per-identifier APV regression and deltaTE's per-row DESeq2 fit treat each ORF as an independent observation. Treat p-values for ORFs sharing a host gene as a ranking, not strict significance.
+- **Row independence.** Multiple ORFs from the same gene share a single gene-level RNA-seq denominator row (sibling ORFs sit on the same mRNA, so there is no separately measurable per-ORF RNA level). After the join, those rows are perfectly correlated (with `--orf_te_rna_denominator weighted` only where the ORFs' f_t profiles are proportional, so the problem is reduced, not removed), and both anota2seq's per-identifier APV regression and deltaTE's per-row DESeq2 fit treat each ORF as an independent observation. Treat p-values for ORFs sharing a host gene as a ranking, not strict significance.
 - **Low-count ORFs.** uORFs, smORFs and low-abundance novel ORFs frequently have sparse P-site counts. DESeq2 dispersion estimation and anota2seq's RVM are both unreliable on rows with too many zeros. Pass method-side options via `--extra_orf_deltate_args` (deltaTE), `--extra_orf_anota2seq_run_args` (anota2seq) or `--extra_dotseq_args` (DOTSeq); inspect the diagnostic plots before interpreting results.
 - **Multiple-testing scale.** Per-ORF runs typically have 5-50x more rows than per-gene runs, so BH-adjusted p-values are more conservative by construction. This is expected and applies identically to both methods.
+
+#### Weighted RNA denominator
+
+Ribo-seq footprints cannot be assigned to an isoform, so an ORF's P-site count pools every transcript that carries it, while the gene-level RNA count also includes transcripts that cannot. `--orf_te_rna_denominator weighted` replaces the gene count with
+
+```
+RNA(ORF) = Σ_t f_t × count_t
+```
+
+over the same-strand transcripts t of the ORF's host gene, where `count_t` is Salmon's estimated count and f_t is the longest stretch of the ORF that is contiguous in t's spliced sequence, divided by the ORF length (1 for a full carrier, 0 for a transcript that misses it). A transcript that splits the ORF, for example by retaining an intron, counts with its longest piece. When an ORF maps to several genes, genes whose exons overlap the ORF are preferred; an ORF with no overlapping transcript keeps the gene sum. Per-transcript weights are written to `orf_transcript_weights.tsv` and per-ORF details to `orf_combined_counts.denominator_qc.tsv`. Same gene means the same Salmon `gene_id`, so novel StringTie isoforms of a reference gene are not counted with it. The GTF and the Salmon transcript matrix must describe the same transcripts: the run fails if a transcript of the ORF's resolved gene with f_t > 0 is missing from the matrix, while a gene missing from the matrix altogether is not a candidate, so its ORFs use another gene or are dropped (`no_candidate`). The default, `gene`, keeps the host gene's count.
 
 ### Method comparison
 

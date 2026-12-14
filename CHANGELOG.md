@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#249](https://github.com/nf-core/riboseq/pull/249) - Add `--ribo_removal_tool bowtie2_two_pass`, which also removes short rRNA fragments from single-end reads ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#257](https://github.com/nf-core/riboseq/pull/257) - Add `orf_class_genomic` and `gffcompare_class_code` to the ORF catalogue, placing each ORF against the reference annotation independently of the callers ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#266](https://github.com/nf-core/riboseq/pull/266) - Publish Trim Galore!'s JSON trimming report next to the text report in `preprocessing/trimgalore/` ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#273](https://github.com/nf-core/riboseq/pull/273) - Add `--orf_te_rna_denominator weighted`, which divides each ORF's P-site count by the RNA of the transcripts that carry it ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Changed`
 

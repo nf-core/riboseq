@@ -1,0 +1,2 @@
+chr1	test	gene	51	660	.	+	.	gene_id "gene_G01";
+chr1	test	transcript	51	660	.	+	.	gene_id "gene_G01"; transcript_id "tx_G01_0";

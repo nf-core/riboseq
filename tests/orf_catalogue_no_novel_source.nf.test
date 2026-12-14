@@ -63,4 +63,53 @@ nextflow_pipeline {
             new File("${launchDir}").deleteDir()
         }
     }
+
+    test("-profile test --extended_orf_analysis true --orf_te_rna_denominator weighted") {
+
+        when {
+            params {
+                outdir                 = "$outputDir"
+                extended_orf_analysis  = true
+                skip_stringtie         = true
+                orf_te_rna_denominator = 'weighted'
+            }
+        }
+
+        then {
+            def orf_dir  = "${params.outdir}/translational_efficiency/orf_level"
+            def rows     = { f -> def l = file(f).readLines()*.split('\t'); def h = l[0] as List; l.tail().collect { r -> [h, r as List].transpose().collectEntries() } }
+            def weights  = rows("${orf_dir}/orf_transcript_weights.tsv")
+            def qc       = rows("${orf_dir}/orf_combined_counts.denominator_qc.tsv")
+            def combined = rows("${orf_dir}/orf_combined_counts.tsv")
+            def tx       = rows("${params.outdir}/quantification/salmon/salmon.merged.transcript_counts.tsv")
+            def ribo     = file("${params.outdir}/quantification/orf_level/orf_psite_counts.tsv").readLines()[0].split('\t') as List
+            def rna      = combined ? (combined[0].keySet() as List).findAll { c -> !(c in ribo) } : []
+            def gene_sum = [:].withDefault { [:].withDefault { 0d } }
+            tx.each { r -> rna.each { c -> gene_sum[r.gene_id][c] += (r[c] as double) } }
+            def resolved = qc.collectEntries { r -> [ (r.orf_id): r.resolved_gene ] }
+
+            assertAll(
+                { assert workflow.success },
+                { assert weights.size() > 0 },
+                { assert qc.any { r -> r.fallback_reason == 'none' && r.dropped_reason == 'none' } },
+                { assert qc.any { r -> r.host_f_t != 'NA' } },
+                { assert weights.every { r -> (r.f_t as double) > 0 && (r.f_t as double) <= 1 } },
+                { assert weights.every { r -> (r.longest_run as int) <= (r.orf_length as int) } },
+                // The host transcript an ORF was projected from carries it whole
+                { assert qc.findAll { r -> r.host_f_t != 'NA' }.every { r -> r.host_f_t == '1.000000' } },
+                { assert qc.size() == file("${params.outdir}/quantification/orf_level/orf_psite_counts.tsv").readLines().size() - 1 },
+                { assert rna.size() > 0 },
+                { assert combined.every { r -> rna.every { c -> r[c] ==~ /\d+/ } } },
+                // The weighted denominator never exceeds the resolved gene's NumReads sum
+                { assert combined.every { r -> rna.every { c -> (r[c] as double) <= Math.round(gene_sum[resolved[r.orf_id]][c]) } } }
+            )
+        }
+
+        cleanup {
+            if (System.getenv("NFT_PROFILE")?.contains("docker")) {
+                "docker system prune -a -f --volumes".execute()
+            }
+            new File("${launchDir}").deleteDir()
+        }
+    }
 }

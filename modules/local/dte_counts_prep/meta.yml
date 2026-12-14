@@ -53,6 +53,16 @@ input:
           mapping per primary id wins (downstream deterministic).
         pattern: "*.tsv"
         ontologies: []
+    - weights:
+        type: file
+        description: |
+          Optional ORF_TRANSCRIPT_WEIGHTS table (orf_id, gene_id,
+          transcript_id, orf_length, longest_run, f_t). When given, the
+          secondary matrix must be a Salmon transcript matrix with `tx` and
+          gene id columns, and the RNA denominator is the f_t-weighted sum
+          over the resolved gene's transcripts.
+        pattern: "*.tsv"
+        ontologies: []
 output:
   counts:
     - - meta:
@@ -64,6 +74,20 @@ output:
             Combined matrix indexed by the primary id; columns are
             primary samples followed by secondary samples.
           pattern: "*.tsv"
+          ontologies: []
+  qc:
+    - - meta:
+          type: map
+          description: Cohort-level metadata
+      - "${prefix}.denominator_qc.tsv":
+          type: file
+          description: |
+            Weighted mode only. One row per primary ORF: resolved gene, the
+            highest-NumReads candidate gene, n_transcripts (transcripts with
+            f_t > 0, or all gene transcripts for a no_overlap fallback), full
+            carriers, max and host f_t, fallback and drop reasons, and samples
+            with a zero denominator.
+          pattern: "*.denominator_qc.tsv"
           ontologies: []
   versions:
     - versions.yml:

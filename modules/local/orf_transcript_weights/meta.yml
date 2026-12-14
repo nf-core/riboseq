@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: orf_transcript_weights
+description: |
+  Per-transcript carriage weights for each catalogue ORF. For every
+  same-strand transcript of a gene overlapping the ORF, f_t is the longest
+  stretch of the ORF that is contiguous in the transcript's spliced sequence,
+  as a fraction of the ORF length. Used as the weighted RNA denominator for
+  ORF-level translational efficiency.
+keywords:
+  - orf
+  - translational efficiency
+  - isoform
+  - riboseq
+tools:
+  - python:
+      description: |
+        Bundled Python template (templates/orf_transcript_weights.py) using
+        pandas for GTF parsing and pyyaml for the versions emit.
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3/
+      licence: ["PSF"]
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: Cohort-level metadata
+    - catalogue_bed12:
+        type: file
+        description: ORF catalogue as BED12; the name column is the orf_id.
+        pattern: "*.bed12"
+        ontologies:
+          - edam: http://edamontology.org/format_3586 # BED
+    - gtf:
+        type: file
+        description: Annotation whose transcripts were quantified by Salmon.
+        pattern: "*.{gtf,gtf.gz}"
+        ontologies:
+          - edam: http://edamontology.org/format_2306 # GTF
+output:
+  weights:
+    - - meta:
+          type: map
+          description: Cohort-level metadata
+      - "${prefix}.tsv":
+          type: file
+          description: |
+            One row per (orf_id, transcript_id) with f_t > 0. Columns
+            orf_id, gene_id, transcript_id, orf_length, longest_run, f_t.
+          pattern: "*.tsv"
+          ontologies:
+            - edam: http://edamontology.org/format_3475 # TSV
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+        ontologies:
+          - edam: http://edamontology.org/format_3750
+authors:
+  - "@FelixKrueger"
+maintainers:
+  - "@FelixKrueger"
