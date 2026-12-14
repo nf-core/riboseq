@@ -200,7 +200,8 @@ workflow RIBOSEQ {
         params.umi_discard_read,                    // umi_discard_read
         params.save_merged_fastq,                   // save_merged_fastq
         params.stranded_threshold,                  // stranded_threshold
-        params.unstranded_threshold                 // unstranded_threshold
+        params.unstranded_threshold,                // unstranded_threshold
+        params.trimmer == 'trimgalore'              // trimgalore_fastqc_raw
     )
 
     FASTQ_QC_TRIM_FILTER_SETSTRANDEDNESS_NO_UMI (
@@ -231,7 +232,8 @@ workflow RIBOSEQ {
         params.umi_discard_read,                    // umi_discard_read
         params.save_merged_fastq,                   // save_merged_fastq
         params.stranded_threshold,                  // stranded_threshold
-        params.unstranded_threshold                 // unstranded_threshold
+        params.unstranded_threshold,                // unstranded_threshold
+        params.trimmer == 'trimgalore'              // trimgalore_fastqc_raw
     )
 
     FASTQ_QC_TRIM_FILTER_SETSTRANDEDNESS_UMI.out.multiqc_files

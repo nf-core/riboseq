@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#255](https://github.com/nf-core/riboseq/pull/255) - Count paired-end samples, not samplesheet rows, in the `bowtie2_two_pass` warning, and say why they get one pass ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#262](https://github.com/nf-core/riboseq/pull/262) - Update Ribotricer to 1.6.0 ([nf-core/modules#14415](https://github.com/nf-core/modules/pull/14415)), whose `--meta-min-reads` can be set through `--extra_ribotricer_detectorfs_args` ([@FelixKrueger](https://github.com/FelixKrueger))
 - [#263](https://github.com/nf-core/riboseq/pull/263) - Infer strandedness from Salmon's `strand_mapping_bias` by updating `fastq_qc_trim_filter_setstrandedness` ([nf-core/modules#12979](https://github.com/nf-core/modules/pull/12979)) ([@FelixKrueger](https://github.com/FelixKrueger))
+- [#272](https://github.com/nf-core/riboseq/pull/272) - Let the Trim Galore! subworkflow skip FastQC when Trim Galore! writes the raw reports ([nf-core/modules#14465](https://github.com/nf-core/modules/pull/14465)) ([@FelixKrueger](https://github.com/FelixKrueger))
 
 ### `Fixed`
 
