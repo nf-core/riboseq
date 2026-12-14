@@ -11,6 +11,9 @@
                     ]
                 ],
                 "1": [
+                    
+                ],
+                "2": [
                     "versions.yml:md5,0bc0f283fad20d33f22f43d29d877c4b"
                 ],
                 "counts": [
@@ -21,15 +24,18 @@
                         "orf_combined_counts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "qc": [
+                    
+                ],
                 "versions": [
                     "versions.yml:md5,0bc0f283fad20d33f22f43d29d877c4b"
                 ]
             }
         ],
+        "timestamp": "2026-12-13T23:13:50.785498",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.4"
-        },
-        "timestamp": "2026-05-21T22:58:00.832873"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
     }
 }

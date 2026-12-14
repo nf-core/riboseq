@@ -20,6 +20,7 @@ nextflow_process {
                     file('orf_psite_counts.tsv'),
                     file('gene_counts.tsv'),
                     file('orf_to_gene.tsv'),
+                    [],
                 ]
                 """
             }
@@ -43,6 +44,7 @@ nextflow_process {
                     file("\${projectDir}/modules/local/dte_counts_prep/tests/dte_primary.tsv", checkIfExists: true),
                     file("\${projectDir}/modules/local/dte_counts_prep/tests/dte_secondary.tsv", checkIfExists: true),
                     file("\${projectDir}/modules/local/dte_counts_prep/tests/dte_mapping.tsv", checkIfExists: true),
+                    [],
                 ]
                 """
             }
@@ -71,6 +73,179 @@ nextflow_process {
                 { assert lines.size() == 5 },
                 { assert !lines.any { it.startsWith('orfD\t') } },
                 { assert !lines.any { it.startsWith('orfF\t') } }
+            )
+        }
+    }
+
+    test("weighted mode sums f_t x NumReads over the resolved gene's transcripts") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_primary.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_transcripts.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_mapping.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_weights.tsv", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            def lines = path(process.out.counts[0][1]).readLines()
+            def qc = path(process.out.qc[0][1]).readLines().collectEntries { [ (it.split('\t')[0]): it ] }
+            assertAll(
+                { assert process.success },
+                { assert lines[0] == 'orf_id\tribo1\tribo2\trna1\trna2' },
+                // Single isoform: equals NumReads
+                { assert lines.contains('orfS\t1\t2\t50\t60') },
+                // Two isoforms, both f = 1: equals the unscaled gene sum
+                { assert lines.contains('orfM\t3\t4\t110\t220') },
+                // f = 1 and 0.5: 100 + 0.5 x 40, 200 + 0.5 x 80
+                { assert lines.contains('orfX\t5\t6\t120\t240') },
+                // No weights rows for the mapped gene: plain gene sum
+                { assert lines.contains('orfF\t7\t8\t10\t10') },
+                // The overlapping candidate wins over a higher-total remote one
+                { assert lines.contains('orfC\t9\t10\t30\t40') },
+                { assert lines.size() == 6 },
+                { assert qc['orf_id'] == 'orf_id\tresolved_gene\tgene_mode_gene\tn_transcripts\tn_full_carriers\tmax_f_t\thost_f_t\tfallback_reason\tdropped_reason\tn_samples_zero_denominator' },
+                { assert qc['orfX'] == 'orfX\tgeneX\tgeneX\t2\t1\t1.000000\t1.000000\tnone\tnone\t0' },
+                { assert qc['orfF'] == 'orfF\tgeneF\tgeneF\t2\tNA\tNA\tNA\tno_overlap\tnone\t0' },
+                { assert qc['orfC'] == 'orfC\tgeneO\tgeneR\t1\t1\t1.000000\t1.000000\tnone\tnone\t0' },
+                { assert qc['orfN'] == 'orfN\tNA\tNA\tNA\tNA\tNA\tNA\tnone\tno_candidate\tNA' },
+                { assert qc['orfU'] == 'orfU\tNA\tNA\tNA\tNA\tNA\tNA\tnone\tno_mapping\tNA' }
+            )
+        }
+    }
+
+    test("weighted mode rounds fractional f_t x NumReads sums") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_primary.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_transcripts_fractional.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_mapping.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_weights.tsv", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            def lines = path(process.out.counts[0][1]).readLines()
+            assertAll(
+                { assert process.success },
+                { assert lines.contains('orfS\t1\t2\t51\t60') },
+                // 100.3 + 10.4, 200.5 + 20.6
+                { assert lines.contains('orfM\t3\t4\t111\t221') },
+                // 100.0 + 0.5 x 40.9, 200.2 + 0.5 x 81.0
+                { assert lines.contains('orfX\t5\t6\t120\t241') },
+                // gene-sum fallback: 7.2 + 3.2, 8.6 + 2.1
+                { assert lines.contains('orfF\t7\t8\t10\t11') },
+                { assert lines.contains('orfC\t9\t10\t30\t41') },
+                { assert lines.size() == 6 }
+            )
+        }
+    }
+
+    test("weighted mode fails on a weights transcript absent from the matrix") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_primary.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_transcripts.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_mapping.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_weights_missing.tsv", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.stdout.any { it.contains('txS9') } || process.errorReport.contains('txS9') }
+            )
+        }
+    }
+
+    test("weighted mode fails on a gene matrix") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_primary.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/dte_secondary.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_mapping.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_weights.tsv", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains('weighted mode needs a transcript matrix') }
+            )
+        }
+    }
+
+    test("gene mode fails on a transcript matrix") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_primary.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_transcripts.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_mapping.tsv", checkIfExists: true),
+                    [],
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains('transcript matrix staged without weights') }
+            )
+        }
+    }
+
+    test("weighted mode with a header-only weights table and no ORFs gives header-only outputs") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_primary_empty.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_transcripts.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_mapping.tsv", checkIfExists: true),
+                    file("\${projectDir}/modules/local/dte_counts_prep/tests/wt_weights_empty.tsv", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.counts[0][1]).readLines() == ['orf_id\tribo1\tribo2\trna1\trna2'] },
+                { assert path(process.out.qc[0][1]).readLines().size() == 1 }
             )
         }
     }

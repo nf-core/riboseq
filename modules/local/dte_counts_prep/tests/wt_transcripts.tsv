@@ -1,0 +1,10 @@
+tx	gene_id	ribo1	rna1	rna2
+txS1	geneS	999	50	60
+txM1	geneM	999	100	200
+txM2	geneM	999	10	20
+txX1	geneX	999	100	200
+txX2	geneX	999	40	80
+txF1	geneF	999	7	8
+txF2	geneF	999	3	2
+txR1	geneR	999	5000	5000
+txO1	geneO	999	30	40

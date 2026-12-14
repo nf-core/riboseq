@@ -1,0 +1,68 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "cohort"
+                        },
+                        "orf_transcript_weights.tsv:md5,fecdfb8ca3c740fe90b7d988165e7a12"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,2911ee22fb302ba64a36eb5397e2ec1c"
+                ],
+                "versions": [
+                    "versions.yml:md5,2911ee22fb302ba64a36eb5397e2ec1c"
+                ],
+                "weights": [
+                    [
+                        {
+                            "id": "cohort"
+                        },
+                        "orf_transcript_weights.tsv:md5,fecdfb8ca3c740fe90b7d988165e7a12"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-14T12:31:43.151236",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "f_t is the longest contiguous run of the ORF in each transcript": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "cohort"
+                        },
+                        "orf_transcript_weights.tsv:md5,8b275a4f355c0ed16a3e281c6569465d"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,918e8ea3b0f7b3ce5a5476cc5d75401c"
+                ],
+                "versions": [
+                    "versions.yml:md5,918e8ea3b0f7b3ce5a5476cc5d75401c"
+                ],
+                "weights": [
+                    [
+                        {
+                            "id": "cohort"
+                        },
+                        "orf_transcript_weights.tsv:md5,8b275a4f355c0ed16a3e281c6569465d"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-14T12:31:22.425613",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}

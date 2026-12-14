@@ -37,6 +37,12 @@ Inputs (positional, via the Nextflow template):
                        columns. When a primary id maps to several secondary
                        ids, the one whose secondary-matrix row has the highest
                        total count is used.
+  ${weights_path}      Optional ORF_TRANSCRIPT_WEIGHTS table. When given, the
+                       secondary matrix is a Salmon transcript matrix
+                       (`tx`, gene id, samples) and each ORF's RNA is
+                       sum(f_t x count) over the transcripts of the resolved
+                       gene, preferring genes that overlap the ORF; an ORF with
+                       no overlapping gene gets the plain gene sum.
 
 `ext.args` (parsed below via argparse):
   --primary-id-col STR        Default: `orf_id`.
@@ -51,6 +57,9 @@ Output:
   `${prefix}.tsv`            TSV with `<primary-id-col>` then
                               primary-sample columns then
                               secondary-sample columns.
+  `${prefix}.denominator_qc.tsv`
+                              Weighted mode only: per-ORF resolved gene,
+                              carrier counts, fallback and drop reasons.
 """
 import argparse
 import platform
@@ -86,6 +95,146 @@ def load_mapping(path, primary_col, secondary_col):
     return candidates
 
 
+QC_HEADER = [
+    "orf_id",
+    "resolved_gene",
+    "gene_mode_gene",
+    "n_transcripts",
+    "n_full_carriers",
+    "max_f_t",
+    "host_f_t",
+    "fallback_reason",
+    "dropped_reason",
+    "n_samples_zero_denominator",
+]
+
+
+def load_hosts(path, primary_col, secondary_col):
+    """Return {(primary_id, secondary_id): {host transcript ids}}."""
+    df = pd.read_csv(path, sep="\\t", dtype=str)
+    if "transcript_id" not in df.columns:
+        return {}
+    hosts = {}
+    for orf, gene, tx in zip(df[primary_col], df[secondary_col], df["transcript_id"]):
+        if isinstance(tx, str) and tx:
+            hosts.setdefault((orf, gene), set()).add(tx)
+    return hosts
+
+
+def run_weighted(opts, primary, candidates, drop_cols):
+    """RNA denominator per ORF = sum of f_t x NumReads over the resolved gene's transcripts."""
+    tm = pd.read_csv("${secondary_counts}", sep="\\t")
+    for col in ("tx", opts.secondary_id_col):
+        if col not in tm.columns:
+            raise SystemExit(
+                f"${secondary_counts}: weighted mode needs a transcript matrix with `tx` and "
+                f"`{opts.secondary_id_col}` columns, got {list(tm.columns)}"
+            )
+    tm = tm.drop(columns=[c for c in drop_cols if c in tm.columns]).set_index("tx")
+    tx2gene = tm.pop(opts.secondary_id_col)
+
+    overlap = sorted(set(primary.columns) & set(tm.columns))
+    if overlap:
+        print(
+            "Dropping {0} primary-role sample column(s) from secondary: {1}".format(len(overlap), ", ".join(overlap)),
+            file=sys.stderr,
+        )
+        tm = tm.drop(columns=overlap)
+    if tm.shape[1] == 0:
+        raise SystemExit("Transcript matrix has no RNA-seq sample columns left after dropping primary-role overlaps.")
+    samples = list(tm.columns)
+
+    gene_sums = tm.groupby(tx2gene).sum()
+    gene_totals = gene_sums.sum(axis=1)
+    n_tx_per_gene = tx2gene.value_counts()
+
+    weights = pd.read_csv("${weights_path}", sep="\\t", dtype={"orf_id": str, "gene_id": str, "transcript_id": str})
+    need = {"orf_id", "gene_id", "transcript_id", "orf_length", "longest_run"}
+    if not need <= set(weights.columns):
+        raise SystemExit(f"${weights_path}: expected columns {sorted(need)}, got {list(weights.columns)}")
+    weights = weights.assign(f=weights["longest_run"] / weights["orf_length"])
+    orf_genes = weights.groupby("orf_id")["gene_id"].agg(set).to_dict()
+
+    hosts = load_hosts("${mapping}", opts.primary_id_col, opts.secondary_id_col)
+
+    qc = {}
+    resolved = {}
+    for orf in primary.index:
+        row = dict.fromkeys(QC_HEADER, "NA")
+        row.update(orf_id=orf, fallback_reason="none", dropped_reason="none")
+        if orf not in candidates:
+            row["dropped_reason"] = "no_mapping"
+        else:
+            present = [g for g in candidates[orf] if g in gene_totals.index]
+            if not present:
+                row["dropped_reason"] = "no_candidate"
+            else:
+                row["gene_mode_gene"] = max(present, key=lambda g: gene_totals[g])
+                overlapping = [g for g in present if g in orf_genes.get(orf, set())]
+                if overlapping:
+                    resolved[orf] = (max(overlapping, key=lambda g: gene_totals[g]), False)
+                else:
+                    resolved[orf] = (row["gene_mode_gene"], True)
+                    row["fallback_reason"] = "no_overlap"
+                row["resolved_gene"] = resolved[orf][0]
+        qc[orf] = row
+
+    pairs = pd.DataFrame(
+        [(orf, gene) for orf, (gene, fallback) in resolved.items() if not fallback],
+        columns=["orf_id", "gene_id"],
+    )
+    sel = weights.merge(pairs, on=["orf_id", "gene_id"], how="inner")
+    missing = sorted(set(sel["transcript_id"]) - set(tm.index))
+    if missing:
+        raise SystemExit(
+            f"{len(missing)} transcript(s) with f_t > 0 in ${weights_path} are absent from "
+            f"${secondary_counts}: {', '.join(missing[:5])}. The weights GTF and the Salmon matrix must match."
+        )
+
+    weighted = tm.loc[sel["transcript_id"], samples].mul(sel["f"].to_numpy(), axis=0)
+    weighted.index = sel["orf_id"].to_numpy()
+    weighted = weighted.groupby(level=0).sum()
+
+    fallback_orfs = [orf for orf, (gene, fallback) in resolved.items() if fallback]
+    fallback = gene_sums.loc[[resolved[orf][0] for orf in fallback_orfs], samples]
+    fallback.index = fallback_orfs
+
+    keep = [orf for orf in primary.index if orf in resolved]
+    rna = pd.concat([weighted, fallback]).reindex(keep)
+    if rna.isna().any().any():
+        raise SystemExit("NaN in the weighted RNA denominator; check the weights and transcript matrix.")
+
+    combined = pd.concat([primary.loc[keep], rna], axis=1)
+    if opts.integer:
+        combined = combined.round().astype(int)
+
+    for orf, grp in sel.groupby("orf_id"):
+        row = qc[orf]
+        row["n_transcripts"] = len(grp)
+        row["n_full_carriers"] = int((grp["longest_run"] == grp["orf_length"]).sum())
+        row["max_f_t"] = f"{grp['f'].max():.6f}"
+        f_by_tx = dict(zip(grp["transcript_id"], grp["f"]))
+        host_f = [f_by_tx.get(tx, 0.0) for tx in hosts.get((orf, row["resolved_gene"]), set()) if tx in tm.index]
+        if host_f:
+            row["host_f_t"] = f"{max(host_f):.6f}"
+    for orf in fallback_orfs:
+        qc[orf]["n_transcripts"] = int(n_tx_per_gene[resolved[orf][0]])
+    for orf in keep:
+        qc[orf]["n_samples_zero_denominator"] = int((combined.loc[orf, samples] == 0).sum())
+
+    pd.DataFrame([qc[orf] for orf in primary.index], columns=QC_HEADER).to_csv(
+        "${prefix}.denominator_qc.tsv", sep="\\t", index=False
+    )
+
+    n = {r: sum(q["dropped_reason"] == r for q in qc.values()) for r in ("no_mapping", "no_candidate")}
+    sys.stderr.write(
+        f"Primary rows: {len(primary.index)}; dropped {n['no_mapping']} with no mapping, "
+        f"{n['no_candidate']} with no candidate gene in the transcript matrix; "
+        f"weighted {len(weighted)}, gene-sum fallback {len(fallback_orfs)}; kept {len(keep)}.\\n"
+    )
+    return combined
+
+
 def write_versions():
     with open("versions.yml", "w") as fh:
         yaml.safe_dump(
@@ -118,8 +267,19 @@ def main():
     drop_cols = [c.strip() for c in opts.secondary_drop_cols.split(",") if c.strip()]
 
     primary = load_matrix("${primary_counts}", opts.primary_id_col)
-    secondary = load_matrix("${secondary_counts}", opts.secondary_id_col, drop_cols=drop_cols)
     candidates = load_mapping("${mapping}", opts.primary_id_col, opts.secondary_id_col)
+
+    if "${weights_path}":
+        combined = run_weighted(opts, primary, candidates, drop_cols)
+        combined.index.name = opts.primary_id_col
+        combined.reset_index().to_csv("${prefix}.tsv", sep="\\t", index=False)
+        write_versions()
+        return 0
+
+    with open("${secondary_counts}") as fh:
+        if "tx" in fh.readline().rstrip("\\n").split("\\t"):
+            raise SystemExit("${secondary_counts}: transcript matrix staged without weights; expected a gene matrix.")
+    secondary = load_matrix("${secondary_counts}", opts.secondary_id_col, drop_cols=drop_cols)
 
     # Sample IDs may overlap when the secondary matrix is wider than the
     # secondary role demands (e.g. a Salmon gene matrix quantified across the

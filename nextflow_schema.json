@@ -528,6 +528,14 @@
                     "description": "Extra arguments forwarded to the deltaTE DESeq2 module for the ORF-level call. Accepts the same options as the gene-level deltaTE module.",
                     "help_text": "The ORF-level analysis runs the same deltaTE DESeq2 module as the gene-level path after a join step expands the gene-level RNA-seq matrix onto ORF rows via `orf_to_gene.tsv`. ORFs whose host gene is absent from the RNA-seq matrix, and novel intergenic ORFs with no host gene, are dropped at the join step."
                 },
+                "orf_te_rna_denominator": {
+                    "type": "string",
+                    "default": "gene",
+                    "enum": ["gene", "weighted"],
+                    "description": "RNA denominator for ORF-level translational efficiency: `gene` (the host gene's count) or `weighted` (sum of each transcript's count weighted by the fraction of the ORF it carries contiguously).",
+                    "help_text": "With `weighted`, each ORF's RNA count is the sum over the transcripts of its host gene (same strand) of f_t x count_t, where f_t is the longest stretch of the ORF that is contiguous in transcript t divided by the ORF length, and count_t is Salmon's estimated count. ORFs with no overlapping transcript of a candidate gene fall back to the gene sum. Per-ORF details are written to `orf_combined_counts.denominator_qc.tsv`.",
+                    "fa_icon": "fas fa-divide"
+                },
                 "extra_orf_anota2seq_run_args": {
                     "type": "string",
                     "description": "Extra arguments forwarded to anota2seq for the ORF-level call. Accepts the same options as the gene-level `--extra_anota2seq_run_args`."

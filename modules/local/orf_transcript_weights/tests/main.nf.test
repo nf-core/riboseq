@@ -1,0 +1,202 @@
+nextflow_process {
+
+    name "Test Process ORF_TRANSCRIPT_WEIGHTS"
+    script "../main.nf"
+    process "ORF_TRANSCRIPT_WEIGHTS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "orf_transcript_weights"
+
+    test("f_t is the longest contiguous run of the ORF in each transcript") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/geometry.bed12", checkIfExists: true),
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/geometry.gtf", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            def lines = path(process.out.weights[0][1]).readLines()
+            assertAll(
+                { assert process.success },
+                { assert lines[0] == 'orf_id\tgene_id\ttranscript_id\torf_length\tlongest_run\tf_t' },
+                // G01: full carrier
+                { assert lines.contains('G01\tgene_G01\ttx_G01_0\t180\t180\t1.000000') },
+                // G02: full carrier, minus strand
+                { assert lines.contains('G02\tgene_G02\ttx_G02_0\t180\t180\t1.000000') },
+                // G03: intron 1 retained: b2 + b3
+                { assert lines.contains('G03\tgene_G03\ttx_G03_0\t180\t120\t0.666667') },
+                // G04: both introns retained
+                { assert lines.contains('G04\tgene_G04\ttx_G04_0\t180\t60\t0.333333') },
+                // G05: b2 skipped
+                { assert lines.contains('G05\tgene_G05\ttx_G05_0\t180\t60\t0.333333') },
+                // G06: cassette exon in ORF intron 1
+                { assert lines.contains('G06\tgene_G06\ttx_G06_0\t180\t120\t0.666667') },
+                // G07: transcript ends inside b2
+                { assert lines.contains('G07\tgene_G07\ttx_G07_0\t180\t100\t0.555556') },
+                // G08: exon starts inside b2
+                { assert lines.contains('G08\tgene_G08\ttx_G08_0\t180\t100\t0.555556') },
+                // G09: TSS inside b1
+                { assert lines.contains('G09\tgene_G09\ttx_G09_0\t180\t150\t0.833333') },
+                // G10: transcript intron inside b2
+                { assert lines.contains('G10\tgene_G10\ttx_G10_0\t180\t90\t0.500000') },
+                // G11: unequal blocks, b1 skipped
+                { assert lines.contains('G11\tgene_G11\ttx_G11_0\t180\t150\t0.833333') },
+                // G12: second run is longest
+                { assert lines.contains('G12\tgene_G12\ttx_G12_0\t180\t120\t0.666667') },
+                // G13: abutting ORF blocks
+                { assert lines.contains('G13\tgene_G13\ttx_G13_0\t100\t100\t1.000000') },
+                // G14: single block
+                { assert lines.contains('G14\tgene_G14\ttx_G14_0\t60\t60\t1.000000') },
+                // G16: non-overlapping transcript of the gene omitted
+                { assert lines.contains('G16\tgene_G16\ttx_G16_0\t180\t60\t0.333333') },
+                // G15: opposite-strand transcript is not eligible
+                { assert !lines.any { it.contains('gene_G15') } },
+                { assert !lines.any { it.contains('tx_G16_1') } },
+                { assert lines.size() == 16 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("empty catalogue gives a header-only table") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/empty.bed12", checkIfExists: true),
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/geometry.gtf", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.weights[0][1]).readLines() == ['orf_id\tgene_id\ttranscript_id\torf_length\tlongest_run\tf_t'] }
+            )
+        }
+    }
+
+    test("fails when no ORF overlaps an exon on its strand") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/other_chrom.bed12", checkIfExists: true),
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/geometry.gtf", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains('No ORF overlaps an exon on its strand') }
+            )
+        }
+    }
+
+    test("fails on a GTF without exons") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/geometry.bed12", checkIfExists: true),
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/no_exons.gtf", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains('no exon lines') }
+            )
+        }
+    }
+
+    test("fails on a GTF with only comment lines") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/geometry.bed12", checkIfExists: true),
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/comments_only.gtf", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains('no exon lines') }
+            )
+        }
+    }
+
+    test("fails on duplicate ORF names") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/duplicate_names.bed12", checkIfExists: true),
+                    file("\${projectDir}/modules/local/orf_transcript_weights/tests/geometry.gtf", checkIfExists: true),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains('duplicate ORF names: G01') }
+            )
+        }
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'cohort' ],
+                    file('catalogue.bed12'),
+                    file('genes.gtf'),
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

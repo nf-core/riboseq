@@ -1,0 +1,7 @@
+orf_id	gene_id	transcript_id	orf_length	longest_run	f_t
+orfC	geneO	txO1	30	30	1.000000
+orfM	geneM	txM1	60	60	1.000000
+orfM	geneM	txM2	60	60	1.000000
+orfS	geneS	txS1	90	90	1.000000
+orfX	geneX	txX1	90	90	1.000000
+orfX	geneX	txX2	90	45	0.500000
